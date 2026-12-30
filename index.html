@@ -377,27 +377,6 @@ button,a{touch-action:manipulation}
 
 <!-- ==================== MODALS ==================== -->
 
-<!-- Edit code modal -->
-<div id="edit-code-modal" class="hidden fixed inset-0 z-50 overflow-y-auto bg-[rgba(87,13,30,.55)] px-0 pt-[max(1rem,env(safe-area-inset-top))] backdrop-blur-[2px] sm:px-4 sm:pb-6">
-  <div class="flex min-h-full items-end justify-center sm:items-center">
-    <div class="modal-in relative w-full max-w-[460px] rounded-t-[28px] bg-[var(--paper)] px-6 pt-8 shadow-[0_28px_60px_rgba(87,13,30,.45)] ring-1 ring-[#e58aa5]/40 sm:rounded-[24px]" style="padding-bottom:calc(1.75rem + env(safe-area-inset-bottom))">
-      <span class="absolute left-1/2 top-2.5 h-1.5 w-11 -translate-x-1/2 rounded-full bg-[#f0c9d4] sm:hidden" aria-hidden="true"></span>
-      <button type="button" onclick="closeModal('edit-code-modal')" aria-label="Close" class="btn absolute right-3 top-3 z-10 flex h-11 w-11 items-center justify-center rounded-full bg-[#fde7ec] text-[var(--burgundy)]">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
-      </button>
-      <h3 class="hand pr-10 text-[2.2rem] font-bold leading-tight text-[var(--burgundy)]">Couple code</h3>
-      <p class="hand mt-2 text-[1.35rem] font-semibold leading-tight text-[#b96a82]">enter the code to make changes 🤍</p>
-      <form onsubmit="checkEditCode(event)" class="mt-4">
-        <input id="edit-code-input" type="password" placeholder="••••" class="field text-center text-[2rem] tracking-[.5em]" autocomplete="off">
-        <p id="edit-code-error" class="hand mt-2 text-[1.35rem] font-semibold text-[#b92c4e] hidden">wrong code, try again?</p>
-        <div class="mt-4 flex flex-wrap items-center gap-3">
-          <button type="submit" class="btn hand min-h-[44px] rounded-full bg-[var(--burgundy)] px-7 py-2 text-[1.55rem] font-bold leading-tight text-[#fff3e4] shadow-[0_10px_20px_rgba(109,18,38,.35)]">unlock</button>
-          <button type="button" onclick="closeModal('edit-code-modal')" class="btn hand min-h-[44px] rounded-full bg-transparent px-6 py-2 text-[1.55rem] font-bold leading-tight text-[var(--burgundy)] ring-2 ring-[var(--burgundy)]/40 hover:bg-white">Cancel</button>
-        </div>
-      </form>
-    </div>
-  </div>
-</div>
 
 <!-- Add first modal -->
 <div id="add-first-modal" class="hidden fixed inset-0 z-50 overflow-y-auto bg-[rgba(87,13,30,.55)] px-0 pt-[max(1rem,env(safe-area-inset-top))] backdrop-blur-[2px] sm:px-4 sm:pb-6">
@@ -526,7 +505,6 @@ button,a{touch-action:manipulation}
    ================================================================ */
 const SUPABASE_URL  = 'https://gssxfjsofqcttdvzntzs.supabase.co';
 const SUPABASE_KEY  = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imdzc3hmanNvZnFjdHRkdnpudHpzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY5MTg3MzYsImV4cCI6MjExMjQ5NDczNn0.mielzhtpCYjrSm1PP_xB62_AO2e-hgL9D5OqqjZ44nw';
-const EDIT_CODE     = '2608';
 /* ================================================================ */
 
 const DEMO_MODE = SUPABASE_URL === 'YOUR_SUPABASE_URL' || SUPABASE_KEY === 'YOUR_SUPABASE_ANON_KEY';
@@ -536,7 +514,7 @@ if (!DEMO_MODE) {
 }
 
 /* ---- state ---- */
-let editUnlocked = false;
+let editUnlocked = true;
 let pendingEditAction = null;
 let currentPhotoSlot = null;
 let deleteTarget = null;
@@ -625,28 +603,8 @@ function updateCounters(){
   document.getElementById('finale-countdown').textContent=`1st & 2nd March 2027, Bikaner · ${wl}`;
 }
 
-/* ---- edit lock ---- */
-function requireEditLock(action){
-  if(editUnlocked){action();return}
-  pendingEditAction=action;
-  document.getElementById('edit-code-input').value='';
-  document.getElementById('edit-code-error').classList.add('hidden');
-  showModal('edit-code-modal');
-  setTimeout(()=>document.getElementById('edit-code-input').focus(),100);
-}
-function checkEditCode(e){
-  e.preventDefault();
-  const v=document.getElementById('edit-code-input').value;
-  if(v===EDIT_CODE){
-    editUnlocked=true;
-    closeModal('edit-code-modal');
-    if(pendingEditAction){pendingEditAction();pendingEditAction=null}
-  } else {
-    document.getElementById('edit-code-error').classList.remove('hidden');
-    document.getElementById('edit-code-input').value='';
-    document.getElementById('edit-code-input').focus();
-  }
-}
+/* ---- edit lock (removed) ---- */
+function requireEditLock(action){ action(); }
 
 /* ---- modal helpers ---- */
 function showModal(id){document.getElementById(id).classList.remove('hidden');document.body.style.overflow='hidden'}
@@ -949,10 +907,6 @@ async function confirmDelete(){
 
 /* ---- photo slots ---- */
 function handlePhotoSlot(slotId){
-  if(!editUnlocked){
-    // in view mode, clicking does nothing (photos display, no upload controls)
-    return;
-  }
   currentPhotoSlot=slotId;
   const hasPhoto=!!photoSlots[slotId];
   document.getElementById('photo-modal-title').textContent=hasPhoto?'Replace photo':'Add photo';
