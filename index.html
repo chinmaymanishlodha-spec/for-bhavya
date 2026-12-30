@@ -1,0 +1,1159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>For Bhavya 💜</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+tailwind.config={theme:{extend:{}}};
+</script>
+<style>
+:root{
+  --cream:#fff8ec;--ivory:#fffdf7;--paper:#fffdf6;--pink:#f7c8d3;--pink-soft:#fde7ec;
+  --pink-deep:#e58aa5;--lavender:#d9c8f2;--lavender-soft:#efe8fb;--burgundy:#6d1226;
+  --burgundy-2:#8a1e35;--ink:#5a2432;--gold:#c99a4a;--gold-soft:#e8cf9e;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Quicksand',system-ui,sans-serif;color:var(--ink);background:var(--ivory);overflow-x:clip}
+button,a,input,select,textarea,label{-webkit-tap-highlight-color:transparent}
+button,a{touch-action:manipulation}
+.hand{font-family:'Caveat',cursive}
+.serif{font-family:'Cormorant Garamond',Georgia,serif}
+.gate-height{height:100svh}
+@supports(height:100dvh){.gate-height{height:100dvh}}
+.gingham{background-color:#fdf0e9;background-image:linear-gradient(rgba(244,160,180,.38) 50%,transparent 50%),linear-gradient(90deg,rgba(244,160,180,.38) 50%,transparent 50%);background-size:56px 56px}
+.paper-texture{background-color:#fbdfe6;background-image:radial-gradient(rgba(255,255,255,.55) 1px,transparent 1.4px),radial-gradient(rgba(190,90,115,.12) 1px,transparent 1.4px);background-size:22px 22px,30px 30px;background-position:0 0,11px 15px}
+.ivory-paper{background-color:var(--ivory);background-image:radial-gradient(rgba(201,154,74,.07) 1px,transparent 1.4px),radial-gradient(rgba(229,138,165,.08) 1px,transparent 1.4px),linear-gradient(180deg,#fffdf7 0%,#fdf1f0 34%,#f6eefb 62%,#fff8ec 100%);background-size:26px 26px,34px 34px,100% 100%;background-position:0 0,13px 17px,0 0}
+.torn{clip-path:polygon(1.5% 2%,7% .6%,16% 1.8%,27% .4%,39% 1.6%,52% .5%,64% 1.7%,76% .6%,88% 1.8%,97% .8%,99.2% 6%,98.4% 16%,99.4% 28%,98.5% 42%,99.3% 57%,98.4% 71%,99.2% 84%,98.2% 94%,96% 98.6%,86% 97.6%,74% 99.2%,61% 98%,48% 99.3%,35% 98.1%,22% 99.2%,11% 98%,2.5% 99%,.7% 93%,1.6% 80%,.5% 66%,1.5% 51%,.6% 37%,1.4% 22%,.7% 10%)}
+.torn-shadow{filter:drop-shadow(0 18px 28px rgba(109,18,38,.22)) drop-shadow(0 2px 3px rgba(109,18,38,.15))}
+.wash{border:1px solid rgba(201,154,74,.20);border-radius:32px}
+.wash-pink{background:linear-gradient(165deg,rgba(253,231,236,.75) 0%,rgba(255,248,236,.55) 55%,rgba(239,232,251,.65) 100%)}
+.wash-lavender{background:linear-gradient(165deg,rgba(239,232,251,.8) 0%,rgba(253,231,236,.55) 55%,rgba(255,248,236,.6) 100%)}
+.wash-cream{background:linear-gradient(165deg,rgba(255,248,236,.85) 0%,rgba(253,231,236,.5) 60%,rgba(239,232,251,.55) 100%)}
+.glass-card{background:linear-gradient(150deg,rgba(255,253,246,.94),rgba(255,243,238,.82));-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border:1px solid rgba(201,154,74,.38);box-shadow:0 16px 34px rgba(109,18,38,.10),0 3px 8px rgba(109,18,38,.06)}
+.fav-card{border:1px solid rgba(201,154,74,.32);box-shadow:0 12px 26px rgba(109,18,38,.09),inset 0 1px 0 rgba(255,255,255,.75)}
+.stitched{outline:1.5px dashed rgba(255,253,246,.85);outline-offset:-9px}
+.stitched-gold{outline:1.5px dashed rgba(201,154,74,.55);outline-offset:-9px}
+.washi{position:absolute;top:-11px;left:50%;width:84px;height:24px;z-index:2;transform:translateX(-50%) rotate(-3deg);background:repeating-linear-gradient(45deg,rgba(247,200,211,.85) 0 8px,rgba(217,200,242,.85) 8px 16px);border-left:2px dashed rgba(255,255,255,.7);border-right:2px dashed rgba(255,255,255,.7);box-shadow:0 2px 5px rgba(109,18,38,.14);opacity:.92}
+.photo-placeholder{background:radial-gradient(circle at 22% 18%,rgba(255,255,255,.85),transparent 42%),linear-gradient(145deg,#fbd3dd 0%,#f3c6e0 45%,#d9c8f2 100%)}
+.photo-placeholder-alt{background:radial-gradient(circle at 80% 15%,rgba(255,255,255,.85),transparent 42%),linear-gradient(150deg,#efe8fb 0%,#f7c8d3 55%,#fde7ec 100%)}
+.order-btn{flex:1 1 0;min-width:0;min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:.55rem .45rem;border-radius:999px;color:#fff;font-size:13px;font-weight:700;line-height:1;white-space:nowrap;text-decoration:none;box-shadow:0 7px 16px rgba(109,18,38,.20);transition:transform .16s ease,box-shadow .16s ease,filter .16s ease}
+.order-btn:active{transform:scale(.95);filter:brightness(.96)}
+@keyframes screenIn{from{opacity:0;transform:translateY(16px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+.screen-in{animation:screenIn .55s cubic-bezier(.22,1,.36,1) both}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(var(--r,0deg))}50%{transform:translateY(-14px) rotate(var(--r,0deg))}}
+.floaty{animation:floaty 6s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.bob{animation:bob 3.2s ease-in-out infinite}
+.env-btn{transition:transform .25s ease}
+.env-btn:active{transform:scale(.97)}
+.env-btn:focus-visible,.btn:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--burgundy);outline-offset:3px}
+@keyframes popHeart{0%{transform:scale(.4);opacity:0}60%{transform:scale(1.35)}100%{transform:scale(1);opacity:1}}
+.pop{animation:popHeart .45s ease both}
+@keyframes burst{0%{transform:translate(0,0) scale(.5) rotate(0deg);opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(1.15) rotate(var(--rot));opacity:0}}
+.burst-heart{animation:burst 1.15s cubic-bezier(.17,.67,.35,1) forwards}
+@keyframes sealPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+.seal{animation:sealPulse 2.6s ease-in-out infinite;transform-origin:center}
+.btn{transition:transform .18s ease,background .18s ease,box-shadow .18s ease}
+.btn:active{transform:scale(.96)}
+.btn:disabled{opacity:.6;transform:none}
+@media(hover:hover){.btn:hover{transform:translateY(-2px)}.env-btn:hover{transform:translateY(-5px) rotate(-1deg)}.order-btn:hover{transform:translateY(-1px);filter:brightness(1.04)}.dashed-add:hover{background:var(--pink-soft);transform:translateY(-2px)}.polaroid:hover{transform:rotate(0deg) translateY(-4px)!important}}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s cubic-bezier(.22,1,.36,1)}
+.reveal.is-visible{opacity:1;transform:translateY(0)}
+@keyframes spinSlow{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+.vinyl-spin{animation:spinSlow 16s linear infinite}
+.vinyl{background:radial-gradient(circle at center,transparent 0 33%,rgba(255,255,255,.10) 33.5% 34%,transparent 34.5%),repeating-radial-gradient(circle at center,#17101a 0 2px,#2b1d2c 2px 4px,#120c14 4px 6px)}
+.vinyl-label{background:conic-gradient(from 210deg,#f7c8d3,#f3c6e0 38%,#d9c8f2 72%,#f7c8d3)}
+.vinyl-link{transition:transform .18s ease}
+.vinyl-link:active{transform:scale(.96)}
+.field{width:100%;min-height:48px;border-radius:14px;border:2px solid #f0c9d4;background:#fffdf9;padding:.7rem .9rem;font-family:'Quicksand',system-ui,sans-serif;font-size:16px;font-weight:600;color:var(--ink)}
+.field:focus{outline:none;border-color:var(--pink-deep);box-shadow:0 0 0 3px rgba(229,138,165,.25)}
+.field-error{border-color:#d94f70!important}
+@keyframes modalIn{from{opacity:0;transform:translateY(22px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+.modal-in{animation:modalIn .4s cubic-bezier(.22,1,.36,1) both}
+@keyframes gentleShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.shake{animation:gentleShake .35s ease}
+.dashed-add{transition:background .2s ease,transform .2s ease,border-color .2s ease}
+.dashed-add:active{transform:scale(.98)}
+.polaroid{transition:transform .3s ease}
+.photo-slot-img{width:100%;height:100%;object-fit:cover;border-radius:4px}
+.upload-overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(109,18,38,.35);border-radius:4px;opacity:0;transition:opacity .2s;cursor:pointer}
+.upload-overlay:hover,.upload-overlay:focus{opacity:1}
+.photo-container{position:relative;cursor:pointer}
+.photo-container:hover .upload-overlay{opacity:1}
+.setup-banner{background:linear-gradient(135deg,#fde7ec,#efe8fb);border:2px dashed var(--gold);border-radius:16px;padding:1rem 1.5rem;margin:1rem auto;max-width:600px;text-align:center}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.floaty,.bob,.seal,.vinyl,.vinyl-spin{animation:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<!-- floating hearts decoration -->
+<div class="pointer-events-none fixed inset-0 overflow-hidden" aria-hidden="true" id="floaters"></div>
+
+<!-- ==================== OPENING GATE ==================== -->
+<div id="gate" role="dialog" aria-modal="true" aria-label="A surprise for Bhavya" class="ivory-paper gate-height fixed inset-0 z-[70] transition-opacity duration-700" style="transition-delay:0ms">
+  <div aria-hidden="true" class="gingham absolute inset-0 shadow-[0_24px_60px_rgba(109,18,38,.18)] ring-1 ring-[#e58aa5]/30 sm:inset-5 sm:rounded-[36px] lg:inset-8 lg:rounded-[44px]"></div>
+  <div class="relative flex h-full items-center justify-center px-4" style="padding-top:max(1rem,env(safe-area-inset-top));padding-bottom:max(1rem,env(safe-area-inset-bottom))">
+    <div id="gate-card" class="relative transition-all duration-700 ease-out">
+      <div id="gate-bursts"></div>
+      <!-- top-right flower -->
+      <svg width="92" height="92" viewBox="0 0 100 100" class="absolute -right-3 -top-3 z-10 h-auto w-[clamp(62px,17vw,92px)] rotate-12" aria-hidden="true"><ellipse cx="50" cy="26" rx="15" ry="24" fill="#f2a7bb" stroke="#d97b97" stroke-width="1.6"/><ellipse cx="50" cy="26" rx="15" ry="24" fill="#f2a7bb" stroke="#d97b97" stroke-width="1.6" transform="rotate(60 50 50)"/><ellipse cx="50" cy="26" rx="15" ry="24" fill="#f2a7bb" stroke="#d97b97" stroke-width="1.6" transform="rotate(120 50 50)"/><ellipse cx="50" cy="26" rx="15" ry="24" fill="#f2a7bb" stroke="#d97b97" stroke-width="1.6" transform="rotate(180 50 50)"/><ellipse cx="50" cy="26" rx="15" ry="24" fill="#f2a7bb" stroke="#d97b97" stroke-width="1.6" transform="rotate(240 50 50)"/><ellipse cx="50" cy="26" rx="15" ry="24" fill="#f2a7bb" stroke="#d97b97" stroke-width="1.6" transform="rotate(300 50 50)"/><circle cx="50" cy="50" r="12" fill="#f6c453" stroke="#d99a2b" stroke-width="1.6"/><circle cx="46" cy="47" r="1.8" fill="#b97a1e"/><circle cx="54" cy="52" r="1.8" fill="#b97a1e"/><circle cx="50" cy="55" r="1.8" fill="#b97a1e"/></svg>
+      <!-- bottom-left flower -->
+      <svg width="64" height="64" viewBox="0 0 100 100" class="absolute -bottom-3 -left-3 z-10 h-auto w-[clamp(44px,12vw,64px)] -rotate-12 opacity-90" aria-hidden="true"><ellipse cx="50" cy="26" rx="15" ry="24" fill="#f2a7bb" stroke="#d97b97" stroke-width="1.6"/><ellipse cx="50" cy="26" rx="15" ry="24" fill="#f2a7bb" stroke="#d97b97" stroke-width="1.6" transform="rotate(60 50 50)"/><ellipse cx="50" cy="26" rx="15" ry="24" fill="#f2a7bb" stroke="#d97b97" stroke-width="1.6" transform="rotate(120 50 50)"/><ellipse cx="50" cy="26" rx="15" ry="24" fill="#f2a7bb" stroke="#d97b97" stroke-width="1.6" transform="rotate(180 50 50)"/><ellipse cx="50" cy="26" rx="15" ry="24" fill="#f2a7bb" stroke="#d97b97" stroke-width="1.6" transform="rotate(240 50 50)"/><ellipse cx="50" cy="26" rx="15" ry="24" fill="#f2a7bb" stroke="#d97b97" stroke-width="1.6" transform="rotate(300 50 50)"/><circle cx="50" cy="50" r="12" fill="#f6c453" stroke="#d99a2b" stroke-width="1.6"/><circle cx="46" cy="47" r="1.8" fill="#b97a1e"/><circle cx="54" cy="52" r="1.8" fill="#b97a1e"/><circle cx="50" cy="55" r="1.8" fill="#b97a1e"/></svg>
+      <div class="torn-shadow">
+        <div class="torn relative flex w-[min(88vw,430px)] flex-col items-center bg-[var(--paper)] px-6 text-center" style="padding-top:clamp(1.3rem,4.2dvh,2.6rem);padding-bottom:clamp(1.5rem,4.8dvh,3rem);gap:clamp(.35rem,1.6dvh,1rem)">
+          <p class="hand text-[1.4rem] font-semibold leading-none text-[#c06a84]">for Bhavya <span class="text-[1.05rem]" aria-hidden="true">💜</span></p>
+          <h2 class="hand font-bold leading-[0.95] text-[var(--burgundy)]" style="font-size:clamp(2.5rem,min(12.5vw,8.2dvh),3.9rem)">
+            <span class="block">I made</span><span class="block">something for</span><span class="block">you</span>
+          </h2>
+          <div class="bob flex justify-center" aria-hidden="true">
+            <svg viewBox="0 0 130 145" style="width:min(42vw,23dvh,168px)" role="img" aria-label="A cute bear holding a flower">
+              <circle cx="34" cy="30" r="15" fill="#b07a4f"/><circle cx="86" cy="30" r="15" fill="#b07a4f"/><circle cx="34" cy="30" r="7" fill="#e8c39a"/><circle cx="86" cy="30" r="7" fill="#e8c39a"/><ellipse cx="60" cy="108" rx="34" ry="30" fill="#b07a4f"/><ellipse cx="60" cy="112" rx="19" ry="18" fill="#eed3ae"/><circle cx="60" cy="58" r="36" fill="#c08a5c"/><ellipse cx="60" cy="70" rx="16" ry="12" fill="#eed3ae"/><ellipse cx="60" cy="64" rx="6" ry="4.5" fill="#5a3421"/><path d="M52 74 Q60 81 68 74" fill="none" stroke="#5a3421" stroke-width="2.4" stroke-linecap="round"/><circle cx="46" cy="54" r="3.6" fill="#3a2114"/><circle cx="74" cy="54" r="3.6" fill="#3a2114"/><circle cx="47.4" cy="52.6" r="1.2" fill="#fff"/><circle cx="75.4" cy="52.6" r="1.2" fill="#fff"/><ellipse cx="36" cy="66" rx="7" ry="4.5" fill="#f2a7bb" opacity=".85"/><ellipse cx="84" cy="66" rx="7" ry="4.5" fill="#f2a7bb" opacity=".85"/><ellipse cx="28" cy="100" rx="10" ry="16" fill="#b07a4f" transform="rotate(24 28 100)"/><ellipse cx="92" cy="100" rx="10" ry="16" fill="#b07a4f" transform="rotate(-24 92 100)"/>
+              <path d="M98 128 L104 104" stroke="#7ba05b" stroke-width="3.4" stroke-linecap="round"/>
+              <g transform="translate(106 98)"><circle cx="0" cy="-7" r="6" fill="#f2a7bb"/><circle cx="6.66" cy="2.16" r="6" fill="#f2a7bb"/><circle cx="4.11" cy="8.66" r="6" fill="#f2a7bb"/><circle cx="-4.11" cy="8.66" r="6" fill="#f2a7bb"/><circle cx="-6.66" cy="2.16" r="6" fill="#f2a7bb"/><circle r="4" fill="#f6c453"/></g>
+            </svg>
+          </div>
+          <button type="button" onclick="openGate()" class="btn hand min-h-[44px] rounded-full px-12 py-2.5 text-[2rem] font-bold leading-tight bg-[var(--burgundy)] text-[#fff3e4] shadow-[0_10px_20px_rgba(109,18,38,.35)] hover:bg-[var(--burgundy-2)] mt-1">what?</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== MAIN SITE ==================== -->
+<div id="main-site" class="ivory-paper min-h-[100dvh] overflow-x-clip" style="padding-top:env(safe-area-inset-top)">
+
+<!-- setup banner (shown only when Supabase not configured) -->
+<div id="setup-banner" class="setup-banner hidden">
+  <p class="hand text-[1.6rem] font-bold text-[var(--burgundy)]">Demo mode</p>
+  <p class="text-sm font-semibold text-[#8a4356]">Supabase not configured yet. Data won't sync across devices. See setup instructions to connect.</p>
+</div>
+
+<!-- ========== HERO ========== -->
+<header class="relative mx-auto w-full max-w-[880px] px-4 pb-4 pt-8 text-center sm:px-6 sm:pt-10">
+  <div class="reveal">
+    <div id="hero-photo-slot" class="relative mx-auto h-32 w-32 sm:h-36 sm:w-36 cursor-pointer" onclick="handlePhotoSlot('hero')">
+      <div id="hero-photo-inner" class="absolute inset-0 rounded-full shadow-[0_14px_30px_rgba(109,18,38,.18)] ring-1 ring-[var(--gold)]/80 overflow-hidden" style="background:radial-gradient(circle at 28% 20%,rgba(255,255,255,.9),transparent 46%),linear-gradient(145deg,#f7c8d3 0%,#f3c6e0 48%,#d9c8f2 100%)">
+        <div id="hero-photo-placeholder" class="absolute inset-[7px] flex flex-col items-center justify-center gap-1 rounded-full border border-dashed border-[var(--gold)]/80 px-4">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#6d1226" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          <span class="hand text-[1.3rem] font-semibold leading-none text-[var(--burgundy)]">our photo here</span>
+        </div>
+        <img id="hero-photo-img" class="hidden w-full h-full object-cover rounded-full" alt="Us">
+      </div>
+      <!-- bow -->
+      <svg width="40" height="25" viewBox="0 0 60 38" class="absolute -right-3 -top-1 rotate-12 drop-shadow-[0_4px_6px_rgba(109,18,38,.25)]" aria-hidden="true"><path d="M30 19 L6 5 Q2 19 6 33 Z" fill="#f2a7bb" stroke="#d97b97" stroke-width="1.6"/><path d="M30 19 L54 5 Q58 19 54 33 Z" fill="#d9c8f2" stroke="#b39ddb" stroke-width="1.6"/><path d="M27 24 L21 36 M33 24 L39 36" stroke="#d97b97" stroke-width="2.4" stroke-linecap="round"/><circle cx="30" cy="19" r="5.5" fill="#d94f70"/></svg>
+    </div>
+    <p class="hand mt-2 text-[1.55rem] font-semibold leading-none text-[#b96a82]">us</p>
+    <p class="mt-1 pl-[.28em] text-[10px] font-bold uppercase leading-none tracking-[.28em] text-[#b96a82]/85">hero photo</p>
+    <h1 class="serif mt-1.5 text-[clamp(2.5rem,10.5vw,4.2rem)] font-semibold leading-[1.02] text-[var(--burgundy)]">Chinmay <span class="hand text-[#d94f70]">&amp;</span> Bhavya</h1>
+    <p class="hand mt-1 text-[clamp(1.65rem,6vw,2.2rem)] font-semibold leading-tight text-[#b96a82]">a love story, written in firsts</p>
+    <p class="mt-2 text-[12px] font-bold uppercase tracking-[.22em] text-[var(--gold)]">Since 2nd August 2026</p>
+  </div>
+  <div class="reveal mt-6">
+    <div class="mx-auto grid max-w-[600px] grid-cols-2 gap-3 sm:gap-4">
+      <div class="glass-card flex flex-col justify-center rounded-[24px] px-3 py-4 sm:px-5">
+        <p id="days-together" class="serif text-[clamp(2rem,8.5vw,3.1rem)] font-bold leading-none text-[var(--burgundy)]">...</p>
+        <p id="days-label" class="hand mt-1 text-[1.3rem] font-semibold leading-tight text-[#b96a82] sm:text-[1.5rem]">days of us, and counting</p>
+      </div>
+      <div class="stitched flex flex-col justify-center rounded-[24px] bg-[var(--burgundy)] px-3 py-4 text-[#fff3e4] shadow-[0_14px_30px_rgba(109,18,38,.35)] sm:px-5">
+        <p class="text-[10px] font-bold uppercase tracking-[.18em] text-[var(--gold-soft)] sm:text-[11px]">Next up: our wedding</p>
+        <p class="serif mt-1 text-[1.1rem] font-semibold leading-snug sm:text-[1.4rem]">1st &amp; 2nd March 2027, Bikaner</p>
+        <p id="wedding-countdown" class="hand mt-0.5 text-[1.45rem] font-bold leading-tight text-[#ffd9e2] sm:text-[1.7rem]">...</p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="relative mx-auto w-full max-w-[880px] px-4 sm:px-6">
+
+<!-- ========== OUR FIRSTS ========== -->
+<section aria-label="Our firsts" class="wash wash-pink my-3 px-3 py-10 sm:px-6">
+  <div class="reveal">
+    <div class="mb-8 text-center">
+      <p class="mb-1.5 flex items-center justify-center gap-3" aria-hidden="true">
+        <span class="h-px w-10 bg-[var(--gold)]/70"></span>
+        <svg width="26" height="26" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 50 Q38 26 50 8 Q62 26 50 50Z" fill="#fffdf6" stroke="#e5b8c6" stroke-width="2"/><path d="M50 50 Q38 26 50 8 Q62 26 50 50Z" fill="#fffdf6" stroke="#e5b8c6" stroke-width="2" transform="rotate(60 50 50)"/><path d="M50 50 Q38 26 50 8 Q62 26 50 50Z" fill="#fffdf6" stroke="#e5b8c6" stroke-width="2" transform="rotate(120 50 50)"/><path d="M50 50 Q38 26 50 8 Q62 26 50 50Z" fill="#fffdf6" stroke="#e5b8c6" stroke-width="2" transform="rotate(180 50 50)"/><path d="M50 50 Q38 26 50 8 Q62 26 50 50Z" fill="#fffdf6" stroke="#e5b8c6" stroke-width="2" transform="rotate(240 50 50)"/><path d="M50 50 Q38 26 50 8 Q62 26 50 50Z" fill="#fffdf6" stroke="#e5b8c6" stroke-width="2" transform="rotate(300 50 50)"/><circle cx="50" cy="50" r="6" fill="#f6c453"/><circle cx="44" cy="44" r="2" fill="#d99a2b"/><circle cx="56" cy="45" r="2" fill="#d99a2b"/><circle cx="50" cy="57" r="2" fill="#d99a2b"/></svg>
+        <span class="h-px w-10 bg-[var(--gold)]/70"></span>
+      </p>
+      <p class="text-[11px] font-bold uppercase tracking-[.3em] text-[var(--gold)]">chapter one</p>
+      <h2 class="serif mt-1 text-[clamp(2.1rem,8vw,3.2rem)] font-semibold leading-tight text-[var(--burgundy)]">Our Firsts</h2>
+      <p class="hand mt-1 text-[1.6rem] font-semibold leading-snug text-[#b96a82]">every little beginning, in order</p>
+    </div>
+  </div>
+  <div class="reveal">
+    <ol id="firsts-list" class="relative mx-auto max-w-[620px] space-y-5 before:absolute before:bottom-3 before:left-[19px] before:top-3 before:w-[2px] before:bg-gradient-to-b before:from-[var(--gold-soft)] before:via-[var(--gold)] before:to-[var(--gold-soft)] sm:before:left-[23px]">
+      <!-- rendered by JS -->
+    </ol>
+  </div>
+  <div class="reveal mt-8 text-center">
+    <button type="button" onclick="openAddFirst()" class="dashed-add hand inline-flex min-h-[44px] items-center gap-2 rounded-full border-2 border-dashed border-[#e58aa5] bg-white/60 px-8 py-2.5 text-[1.7rem] font-bold leading-tight text-[var(--burgundy)]">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg> Remember another first?
+    </button>
+  </div>
+</section>
+
+<!-- ========== HER FAVOURITES ========== -->
+<section aria-label="Her favourites" class="wash wash-lavender my-3 px-3 py-10 sm:px-6">
+  <div class="reveal">
+    <div class="mb-8 text-center">
+      <p class="mb-1.5 flex items-center justify-center gap-3" aria-hidden="true">
+        <span class="h-px w-10 bg-[var(--gold)]/70"></span>
+        <svg width="26" height="26" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 50 Q38 26 50 8 Q62 26 50 50Z" fill="#fffdf6" stroke="#e5b8c6" stroke-width="2"/><path d="M50 50 Q38 26 50 8 Q62 26 50 50Z" fill="#fffdf6" stroke="#e5b8c6" stroke-width="2" transform="rotate(60 50 50)"/><path d="M50 50 Q38 26 50 8 Q62 26 50 50Z" fill="#fffdf6" stroke="#e5b8c6" stroke-width="2" transform="rotate(120 50 50)"/><path d="M50 50 Q38 26 50 8 Q62 26 50 50Z" fill="#fffdf6" stroke="#e5b8c6" stroke-width="2" transform="rotate(180 50 50)"/><path d="M50 50 Q38 26 50 8 Q62 26 50 50Z" fill="#fffdf6" stroke="#e5b8c6" stroke-width="2" transform="rotate(240 50 50)"/><path d="M50 50 Q38 26 50 8 Q62 26 50 50Z" fill="#fffdf6" stroke="#e5b8c6" stroke-width="2" transform="rotate(300 50 50)"/><circle cx="50" cy="50" r="6" fill="#f6c453"/><circle cx="44" cy="44" r="2" fill="#d99a2b"/><circle cx="56" cy="45" r="2" fill="#d99a2b"/><circle cx="50" cy="57" r="2" fill="#d99a2b"/></svg>
+        <span class="h-px w-10 bg-[var(--gold)]/70"></span>
+      </p>
+      <p class="text-[11px] font-bold uppercase tracking-[.3em] text-[var(--gold)]">chapter two</p>
+      <h2 class="serif mt-1 text-[clamp(2.1rem,8vw,3.2rem)] font-semibold leading-tight text-[var(--burgundy)]">Her Favourites</h2>
+      <p class="hand mt-1 text-[1.6rem] font-semibold leading-snug text-[#b96a82]">a little museum of things Bhavya loves</p>
+    </div>
+  </div>
+  <div class="reveal">
+    <div id="favourites-grid" class="grid grid-cols-2 gap-4 sm:gap-5 md:grid-cols-4">
+      <!-- rendered by JS -->
+    </div>
+  </div>
+  <div class="reveal mt-8 text-center">
+    <button type="button" onclick="openAddFav()" class="dashed-add hand inline-flex min-h-[44px] items-center gap-2 rounded-full border-2 border-dashed border-[#e58aa5] bg-white/60 px-8 py-2.5 text-[1.7rem] font-bold leading-tight text-[var(--burgundy)]">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg> What else does she love?
+    </button>
+  </div>
+</section>
+
+<!-- ========== GO-TO ORDERS ========== -->
+<section aria-label="Her go-to orders" class="wash wash-cream my-3 px-3 py-10 sm:px-6">
+  <div class="reveal">
+    <div class="mb-8 text-center">
+      <p class="mb-1.5 flex items-center justify-center gap-3" aria-hidden="true">
+        <span class="h-px w-10 bg-[var(--gold)]/70"></span>
+        <svg width="26" height="26" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 50 Q38 26 50 8 Q62 26 50 50Z" fill="#fffdf6" stroke="#e5b8c6" stroke-width="2"/><path d="M50 50 Q38 26 50 8 Q62 26 50 50Z" fill="#fffdf6" stroke="#e5b8c6" stroke-width="2" transform="rotate(60 50 50)"/><path d="M50 50 Q38 26 50 8 Q62 26 50 50Z" fill="#fffdf6" stroke="#e5b8c6" stroke-width="2" transform="rotate(120 50 50)"/><path d="M50 50 Q38 26 50 8 Q62 26 50 50Z" fill="#fffdf6" stroke="#e5b8c6" stroke-width="2" transform="rotate(180 50 50)"/><path d="M50 50 Q38 26 50 8 Q62 26 50 50Z" fill="#fffdf6" stroke="#e5b8c6" stroke-width="2" transform="rotate(240 50 50)"/><path d="M50 50 Q38 26 50 8 Q62 26 50 50Z" fill="#fffdf6" stroke="#e5b8c6" stroke-width="2" transform="rotate(300 50 50)"/><circle cx="50" cy="50" r="6" fill="#f6c453"/><circle cx="44" cy="44" r="2" fill="#d99a2b"/><circle cx="56" cy="45" r="2" fill="#d99a2b"/><circle cx="50" cy="57" r="2" fill="#d99a2b"/></svg>
+        <span class="h-px w-10 bg-[var(--gold)]/70"></span>
+      </p>
+      <p class="text-[11px] font-bold uppercase tracking-[.3em] text-[var(--gold)]">chapter three</p>
+      <h2 class="serif mt-1 text-[clamp(2.1rem,8vw,3.2rem)] font-semibold leading-tight text-[var(--burgundy)]">Her Go-To Orders</h2>
+      <p class="hand mt-1 text-[1.6rem] font-semibold leading-snug text-[#b96a82]">in case of emergency, order these</p>
+    </div>
+  </div>
+  <div class="reveal">
+    <div class="glass-card stitched-gold relative mx-auto max-w-[600px] rounded-[24px] px-5 py-7 sm:px-9">
+      <svg width="64" height="64" viewBox="0 0 100 100" class="absolute -right-2 -top-2 rotate-12 opacity-90" aria-hidden="true"><ellipse cx="50" cy="26" rx="15" ry="24" fill="#f2a7bb" stroke="#d97b97" stroke-width="1.6"/><ellipse cx="50" cy="26" rx="15" ry="24" fill="#f2a7bb" stroke="#d97b97" stroke-width="1.6" transform="rotate(60 50 50)"/><ellipse cx="50" cy="26" rx="15" ry="24" fill="#f2a7bb" stroke="#d97b97" stroke-width="1.6" transform="rotate(120 50 50)"/><ellipse cx="50" cy="26" rx="15" ry="24" fill="#f2a7bb" stroke="#d97b97" stroke-width="1.6" transform="rotate(180 50 50)"/><ellipse cx="50" cy="26" rx="15" ry="24" fill="#f2a7bb" stroke="#d97b97" stroke-width="1.6" transform="rotate(240 50 50)"/><ellipse cx="50" cy="26" rx="15" ry="24" fill="#f2a7bb" stroke="#d97b97" stroke-width="1.6" transform="rotate(300 50 50)"/><circle cx="50" cy="50" r="12" fill="#f6c453" stroke="#d99a2b" stroke-width="1.6"/><circle cx="46" cy="47" r="1.8" fill="#b97a1e"/><circle cx="54" cy="52" r="1.8" fill="#b97a1e"/><circle cx="50" cy="55" r="1.8" fill="#b97a1e"/></svg>
+      <p class="serif text-center text-[1.3rem] font-semibold italic text-[#b96a82]">— the Bhavya menu —</p>
+      <p class="hand mt-1 text-center text-[1.55rem] font-semibold leading-tight text-[#b92c4e]">tap, order, and make her smile</p>
+      <ul id="orders-list" class="mt-5 space-y-5">
+        <!-- rendered by JS -->
+      </ul>
+      <p class="hand mt-6 text-center text-[1.4rem] font-medium text-[#b96a82]">order any of these and watch her smile 🤍</p>
+    </div>
+  </div>
+</section>
+
+<!-- ========== SOUNDTRACK ========== -->
+<section aria-label="Our little soundtrack" class="wash wash-pink my-3 px-3 py-10 sm:px-6">
+  <div class="reveal">
+    <div class="mb-8 text-center">
+      <p class="mb-1.5 flex items-center justify-center gap-3" aria-hidden="true">
+        <span class="h-px w-10 bg-[var(--gold)]/70"></span>
+        <svg width="26" height="26" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 50 Q38 26 50 8 Q62 26 50 50Z" fill="#fffdf6" stroke="#e5b8c6" stroke-width="2"/><path d="M50 50 Q38 26 50 8 Q62 26 50 50Z" fill="#fffdf6" stroke="#e5b8c6" stroke-width="2" transform="rotate(60 50 50)"/><path d="M50 50 Q38 26 50 8 Q62 26 50 50Z" fill="#fffdf6" stroke="#e5b8c6" stroke-width="2" transform="rotate(120 50 50)"/><path d="M50 50 Q38 26 50 8 Q62 26 50 50Z" fill="#fffdf6" stroke="#e5b8c6" stroke-width="2" transform="rotate(180 50 50)"/><path d="M50 50 Q38 26 50 8 Q62 26 50 50Z" fill="#fffdf6" stroke="#e5b8c6" stroke-width="2" transform="rotate(240 50 50)"/><path d="M50 50 Q38 26 50 8 Q62 26 50 50Z" fill="#fffdf6" stroke="#e5b8c6" stroke-width="2" transform="rotate(300 50 50)"/><circle cx="50" cy="50" r="6" fill="#f6c453"/><circle cx="44" cy="44" r="2" fill="#d99a2b"/><circle cx="56" cy="45" r="2" fill="#d99a2b"/><circle cx="50" cy="57" r="2" fill="#d99a2b"/></svg>
+        <span class="h-px w-10 bg-[var(--gold)]/70"></span>
+      </p>
+      <p class="text-[11px] font-bold uppercase tracking-[.3em] text-[var(--gold)]">chapter four</p>
+      <h2 class="serif mt-1 text-[clamp(2.1rem,8vw,3.2rem)] font-semibold leading-tight text-[var(--burgundy)]">Our Little Soundtrack</h2>
+      <p class="hand mt-1 text-[1.6rem] font-semibold leading-snug text-[#b96a82]">the songs that sound like her</p>
+    </div>
+  </div>
+  <div class="reveal">
+    <div class="mx-auto flex max-w-[640px] flex-col items-center gap-6">
+      <div class="flex flex-col items-center gap-3">
+        <a href="https://music.apple.com/in/song/is-this-love/1537027354" target="_blank" rel="noopener noreferrer" aria-label="Play Is This Love on Apple Music" class="vinyl-link relative block h-48 w-48 rounded-full shadow-[0_24px_42px_rgba(43,22,32,.42)] sm:h-56 sm:w-56">
+          <span class="vinyl vinyl-spin absolute inset-0 rounded-full ring-1 ring-black/40" aria-hidden="true"></span>
+          <span class="pointer-events-none absolute inset-0 rounded-full bg-gradient-to-br from-white/25 via-transparent to-transparent" aria-hidden="true"></span>
+          <span class="vinyl-label absolute left-1/2 top-1/2 flex h-[38%] w-[38%] -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full shadow-[inset_0_0_0_2px_rgba(255,255,255,.65),0_4px_12px_rgba(109,18,38,.3)]" aria-hidden="true">
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="#ffffff" stroke="none" class="ml-1 drop-shadow-[0_2px_4px_rgba(109,18,38,.45)]"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+          </span>
+        </a>
+        <p class="hand text-center text-[1.6rem] font-semibold leading-tight text-[#b92c4e]">tap the disk, it plays on Apple Music</p>
+      </div>
+      <div class="grid w-full grid-cols-1 gap-4 min-[520px]:grid-cols-2">
+        <article class="glass-card rounded-[24px] px-6 py-6 text-center">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#d94f70" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mx-auto"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+          <h3 class="serif mt-2 text-[1.9rem] font-semibold leading-tight text-[var(--burgundy)]">Is This Love</h3>
+          <p class="serif mt-1 text-[1.15rem] font-semibold italic leading-snug text-[#8a4356]">Mohit Chauhan &amp; Shreya Ghoshal</p>
+          <p class="text-[11px] font-bold uppercase tracking-[.18em] text-[var(--gold)]">from Kismat Konnection</p>
+          <p class="hand mt-1.5 text-[1.5rem] font-semibold leading-tight text-[#b96a82]">her song</p>
+        </article>
+        <a href="https://music.apple.com/in/song/jigar-da-tukda/935622064" target="_blank" rel="noopener noreferrer" aria-label="Play Jigar Da Tukda on Apple Music" class="glass-card block rounded-[24px] px-6 py-6 text-center">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="#d94f70" stroke="none" class="mx-auto"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+          <p class="hand mt-1.5 text-[1.5rem] font-semibold leading-tight text-[#b92c4e]">vibed with my babezuu on</p>
+          <h3 class="serif mt-1 text-[1.9rem] font-semibold leading-tight text-[var(--burgundy)]">Jigar Da Tukda</h3>
+          <p class="serif mt-1 text-[1.15rem] font-semibold italic leading-snug text-[#8a4356]">Ladies vs Ricky Bahl · Salim Merchant &amp; Shraddha Pandit</p>
+          <p class="mt-2.5 inline-flex items-center gap-1.5 rounded-full bg-[var(--burgundy)] px-3 py-1.5 text-[11px] font-bold uppercase tracking-wide text-[#fff3e4]">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" stroke="none"><polygon points="6 3 20 12 6 21 6 3"/></svg> Apple Music
+          </p>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== MOMENTS I WOULD RELIVE ========== -->
+<section aria-label="Moments I would relive" class="wash wash-lavender my-3 px-3 py-10 sm:px-6">
+  <div class="reveal">
+    <div class="mb-8 text-center">
+      <p class="mb-1.5 flex items-center justify-center gap-3" aria-hidden="true">
+        <span class="h-px w-10 bg-[var(--gold)]/70"></span>
+        <svg width="26" height="26" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 50 Q38 26 50 8 Q62 26 50 50Z" fill="#fffdf6" stroke="#e5b8c6" stroke-width="2"/><path d="M50 50 Q38 26 50 8 Q62 26 50 50Z" fill="#fffdf6" stroke="#e5b8c6" stroke-width="2" transform="rotate(60 50 50)"/><path d="M50 50 Q38 26 50 8 Q62 26 50 50Z" fill="#fffdf6" stroke="#e5b8c6" stroke-width="2" transform="rotate(120 50 50)"/><path d="M50 50 Q38 26 50 8 Q62 26 50 50Z" fill="#fffdf6" stroke="#e5b8c6" stroke-width="2" transform="rotate(180 50 50)"/><path d="M50 50 Q38 26 50 8 Q62 26 50 50Z" fill="#fffdf6" stroke="#e5b8c6" stroke-width="2" transform="rotate(240 50 50)"/><path d="M50 50 Q38 26 50 8 Q62 26 50 50Z" fill="#fffdf6" stroke="#e5b8c6" stroke-width="2" transform="rotate(300 50 50)"/><circle cx="50" cy="50" r="6" fill="#f6c453"/><circle cx="44" cy="44" r="2" fill="#d99a2b"/><circle cx="56" cy="45" r="2" fill="#d99a2b"/><circle cx="50" cy="57" r="2" fill="#d99a2b"/></svg>
+        <span class="h-px w-10 bg-[var(--gold)]/70"></span>
+      </p>
+      <p class="text-[11px] font-bold uppercase tracking-[.3em] text-[var(--gold)]">chapter five</p>
+      <h2 class="serif mt-1 text-[clamp(2.1rem,8vw,3.2rem)] font-semibold leading-tight text-[var(--burgundy)]">Moments I Would Relive</h2>
+      <p class="hand mt-1 text-[1.6rem] font-semibold leading-snug text-[#b96a82]">if I could press replay on us</p>
+    </div>
+  </div>
+  <div class="reveal">
+    <div id="moments-grid" class="grid grid-cols-2 gap-4 sm:gap-6 md:grid-cols-3">
+      <!-- rendered by JS -->
+    </div>
+    <p class="hand mt-7 text-center text-[1.55rem] font-semibold leading-tight text-[#b96a82]">more memories, coming soon</p>
+  </div>
+</section>
+
+<!-- ========== OPEN WHEN LETTERS ========== -->
+<section aria-label="Open when letters" class="wash wash-cream my-3 px-3 py-10 sm:px-6">
+  <div class="reveal">
+    <div id="letters-container">
+      <!-- rendered by JS -->
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ========== FINALE ========== -->
+<footer class="relative mt-6 overflow-x-clip bg-[var(--burgundy)] px-4 pt-16 text-center text-[#fff3e4] sm:px-6" style="background-image:linear-gradient(170deg,#8a1e35 0%,#6d1226 45%,#4d0a1a 100%);padding-bottom:calc(4rem + env(safe-area-inset-bottom))">
+  <div class="reveal">
+    <p class="flex items-center justify-center gap-3" aria-hidden="true">
+      <span class="h-px w-12 bg-[var(--gold)]/80"></span>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="#e8cf9e" stroke="#e8cf9e" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+      <span class="h-px w-12 bg-[var(--gold)]/80"></span>
+    </p>
+    <h2 class="serif mx-auto mt-5 max-w-[14ch] text-[clamp(2.6rem,11vw,4.6rem)] font-bold leading-[1.05] tracking-[.06em] text-[var(--gold-soft)]">YOU ARE MY HOME</h2>
+    <p class="serif mx-auto mt-6 max-w-[52ch] text-[clamp(1.2rem,4.6vw,1.45rem)] font-medium italic leading-relaxed text-[#ffe9ee]">
+      Wherever we are — Surat, Bikaner, or some beach you talked me into — home is wherever you are laughing. Next stop: 1st &amp; 2nd March 2027 in Bikaner, where I get to call you mine in front of everyone we love.
+    </p>
+    <p id="finale-countdown" class="mt-7 text-[13px] font-bold uppercase tracking-[.2em] text-[var(--gold-soft)]">1st &amp; 2nd March 2027, Bikaner</p>
+
+    <!-- final photo polaroid -->
+    <figure id="final-photo-slot" class="polaroid relative bg-white p-3 pb-3 shadow-[0_16px_30px_rgba(109,18,38,.20)] ring-1 ring-black/5 mx-auto mt-9 w-[min(62vw,230px)] cursor-pointer" style="transform:rotate(-2deg)" onclick="handlePhotoSlot('final')">
+      <span class="washi" aria-hidden="true"></span>
+      <div id="final-photo-inner" class="photo-placeholder relative flex aspect-square flex-col items-center justify-center gap-2 overflow-hidden">
+        <span class="pointer-events-none absolute inset-2 rounded-[4px] border border-dashed border-[var(--gold)]/80" aria-hidden="true"></span>
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="#d94f70" stroke="#d94f70" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        <span class="hand px-2 text-center text-[1.35rem] font-semibold leading-none text-[var(--burgundy)]/80">our photo here</span>
+        <img id="final-photo-img" class="hidden absolute inset-0 w-full h-full object-cover rounded-[4px]" alt="Us">
+      </div>
+      <figcaption class="pt-2.5 text-center">
+        <span class="hand block text-[1.45rem] font-semibold leading-tight text-[#8a4356]">us</span>
+        <span class="mt-1 block pl-[.28em] text-[10px] font-bold uppercase leading-none tracking-[.28em] text-[#b96a82]/85">final photo</span>
+      </figcaption>
+    </figure>
+
+    <p class="mt-8 flex items-center justify-center gap-3" aria-hidden="true">
+      <svg width="30" height="30" viewBox="0 0 100 100"><path d="M50 50 Q38 26 50 8 Q62 26 50 50Z" fill="#fffdf6" stroke="#e5b8c6" stroke-width="2"/><path d="M50 50 Q38 26 50 8 Q62 26 50 50Z" fill="#fffdf6" stroke="#e5b8c6" stroke-width="2" transform="rotate(60 50 50)"/><path d="M50 50 Q38 26 50 8 Q62 26 50 50Z" fill="#fffdf6" stroke="#e5b8c6" stroke-width="2" transform="rotate(120 50 50)"/><path d="M50 50 Q38 26 50 8 Q62 26 50 50Z" fill="#fffdf6" stroke="#e5b8c6" stroke-width="2" transform="rotate(180 50 50)"/><path d="M50 50 Q38 26 50 8 Q62 26 50 50Z" fill="#fffdf6" stroke="#e5b8c6" stroke-width="2" transform="rotate(240 50 50)"/><path d="M50 50 Q38 26 50 8 Q62 26 50 50Z" fill="#fffdf6" stroke="#e5b8c6" stroke-width="2" transform="rotate(300 50 50)"/><circle cx="50" cy="50" r="6" fill="#f6c453"/><circle cx="44" cy="44" r="2" fill="#d99a2b"/><circle cx="56" cy="45" r="2" fill="#d99a2b"/><circle cx="50" cy="57" r="2" fill="#d99a2b"/></svg>
+      <svg width="38" height="24" viewBox="0 0 60 38"><path d="M30 19 L6 5 Q2 19 6 33 Z" fill="#f2a7bb" stroke="#d97b97" stroke-width="1.6"/><path d="M30 19 L54 5 Q58 19 54 33 Z" fill="#d9c8f2" stroke="#b39ddb" stroke-width="1.6"/><path d="M27 24 L21 36 M33 24 L39 36" stroke="#d97b97" stroke-width="2.4" stroke-linecap="round"/><circle cx="30" cy="19" r="5.5" fill="#d94f70"/></svg>
+      <svg width="30" height="30" viewBox="0 0 100 100"><path d="M50 50 Q38 26 50 8 Q62 26 50 50Z" fill="#fffdf6" stroke="#e5b8c6" stroke-width="2"/><path d="M50 50 Q38 26 50 8 Q62 26 50 50Z" fill="#fffdf6" stroke="#e5b8c6" stroke-width="2" transform="rotate(60 50 50)"/><path d="M50 50 Q38 26 50 8 Q62 26 50 50Z" fill="#fffdf6" stroke="#e5b8c6" stroke-width="2" transform="rotate(120 50 50)"/><path d="M50 50 Q38 26 50 8 Q62 26 50 50Z" fill="#fffdf6" stroke="#e5b8c6" stroke-width="2" transform="rotate(180 50 50)"/><path d="M50 50 Q38 26 50 8 Q62 26 50 50Z" fill="#fffdf6" stroke="#e5b8c6" stroke-width="2" transform="rotate(240 50 50)"/><path d="M50 50 Q38 26 50 8 Q62 26 50 50Z" fill="#fffdf6" stroke="#e5b8c6" stroke-width="2" transform="rotate(300 50 50)"/><circle cx="50" cy="50" r="6" fill="#f6c453"/><circle cx="44" cy="44" r="2" fill="#d99a2b"/><circle cx="56" cy="45" r="2" fill="#d99a2b"/><circle cx="50" cy="57" r="2" fill="#d99a2b"/></svg>
+    </p>
+    <p class="hand mt-3 text-[2.1rem] font-bold leading-tight text-[#ffd9e2]">From Chinmay, for Bhavya 🤍</p>
+    <p class="mt-3 text-[12px] font-bold uppercase tracking-[.22em] text-[#e8cf9e]/80">C &amp; B · Since 2nd August 2026</p>
+  </div>
+</footer>
+
+</div><!-- end main-site -->
+
+<!-- ==================== MODALS ==================== -->
+
+<!-- Edit code modal -->
+<div id="edit-code-modal" class="hidden fixed inset-0 z-50 overflow-y-auto bg-[rgba(87,13,30,.55)] px-0 pt-[max(1rem,env(safe-area-inset-top))] backdrop-blur-[2px] sm:px-4 sm:pb-6">
+  <div class="flex min-h-full items-end justify-center sm:items-center">
+    <div class="modal-in relative w-full max-w-[460px] rounded-t-[28px] bg-[var(--paper)] px-6 pt-8 shadow-[0_28px_60px_rgba(87,13,30,.45)] ring-1 ring-[#e58aa5]/40 sm:rounded-[24px]" style="padding-bottom:calc(1.75rem + env(safe-area-inset-bottom))">
+      <span class="absolute left-1/2 top-2.5 h-1.5 w-11 -translate-x-1/2 rounded-full bg-[#f0c9d4] sm:hidden" aria-hidden="true"></span>
+      <button type="button" onclick="closeModal('edit-code-modal')" aria-label="Close" class="btn absolute right-3 top-3 z-10 flex h-11 w-11 items-center justify-center rounded-full bg-[#fde7ec] text-[var(--burgundy)]">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+      <h3 class="hand pr-10 text-[2.2rem] font-bold leading-tight text-[var(--burgundy)]">Couple code</h3>
+      <p class="hand mt-2 text-[1.35rem] font-semibold leading-tight text-[#b96a82]">enter the code to make changes 🤍</p>
+      <form onsubmit="checkEditCode(event)" class="mt-4">
+        <input id="edit-code-input" type="password" placeholder="••••" class="field text-center text-[2rem] tracking-[.5em]" autocomplete="off">
+        <p id="edit-code-error" class="hand mt-2 text-[1.35rem] font-semibold text-[#b92c4e] hidden">wrong code, try again?</p>
+        <div class="mt-4 flex flex-wrap items-center gap-3">
+          <button type="submit" class="btn hand min-h-[44px] rounded-full bg-[var(--burgundy)] px-7 py-2 text-[1.55rem] font-bold leading-tight text-[#fff3e4] shadow-[0_10px_20px_rgba(109,18,38,.35)]">unlock</button>
+          <button type="button" onclick="closeModal('edit-code-modal')" class="btn hand min-h-[44px] rounded-full bg-transparent px-6 py-2 text-[1.55rem] font-bold leading-tight text-[var(--burgundy)] ring-2 ring-[var(--burgundy)]/40 hover:bg-white">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- Add first modal -->
+<div id="add-first-modal" class="hidden fixed inset-0 z-50 overflow-y-auto bg-[rgba(87,13,30,.55)] px-0 pt-[max(1rem,env(safe-area-inset-top))] backdrop-blur-[2px] sm:px-4 sm:pb-6">
+  <div class="flex min-h-full items-end justify-center sm:items-center">
+    <div class="modal-in relative w-full max-w-[460px] rounded-t-[28px] bg-[var(--paper)] px-6 pt-8 shadow-[0_28px_60px_rgba(87,13,30,.45)] ring-1 ring-[#e58aa5]/40 sm:rounded-[24px]" style="padding-bottom:calc(1.75rem + env(safe-area-inset-bottom))" onclick="event.stopPropagation()">
+      <span class="absolute left-1/2 top-2.5 h-1.5 w-11 -translate-x-1/2 rounded-full bg-[#f0c9d4] sm:hidden" aria-hidden="true"></span>
+      <svg width="64" height="64" viewBox="0 0 100 100" class="absolute -right-2 -top-2 rotate-12 opacity-90" aria-hidden="true"><ellipse cx="50" cy="26" rx="15" ry="24" fill="#f2a7bb" stroke="#d97b97" stroke-width="1.6"/><ellipse cx="50" cy="26" rx="15" ry="24" fill="#f2a7bb" stroke="#d97b97" stroke-width="1.6" transform="rotate(60 50 50)"/><ellipse cx="50" cy="26" rx="15" ry="24" fill="#f2a7bb" stroke="#d97b97" stroke-width="1.6" transform="rotate(120 50 50)"/><ellipse cx="50" cy="26" rx="15" ry="24" fill="#f2a7bb" stroke="#d97b97" stroke-width="1.6" transform="rotate(180 50 50)"/><ellipse cx="50" cy="26" rx="15" ry="24" fill="#f2a7bb" stroke="#d97b97" stroke-width="1.6" transform="rotate(240 50 50)"/><ellipse cx="50" cy="26" rx="15" ry="24" fill="#f2a7bb" stroke="#d97b97" stroke-width="1.6" transform="rotate(300 50 50)"/><circle cx="50" cy="50" r="12" fill="#f6c453" stroke="#d99a2b" stroke-width="1.6"/></svg>
+      <button type="button" onclick="closeModal('add-first-modal')" aria-label="Close" class="btn absolute right-3 top-3 z-10 flex h-11 w-11 items-center justify-center rounded-full bg-[#fde7ec] text-[var(--burgundy)]">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+      <h3 class="hand pr-10 text-[2.2rem] font-bold leading-tight text-[var(--burgundy)]">Remember another first?</h3>
+      <form onsubmit="saveFirst(event)" novalidate class="mt-4 space-y-4">
+        <p class="hand text-[1.35rem] font-semibold leading-tight text-[#b96a82]">saved for both of you, on every device 🤍</p>
+        <div>
+          <label for="first-date" class="mb-1.5 block text-sm font-bold text-[var(--burgundy)]">Date</label>
+          <input id="first-date" type="date" class="field">
+          <p id="first-date-error" class="hand mt-1 text-[1.3rem] font-semibold text-[#b92c4e] hidden"></p>
+        </div>
+        <div>
+          <label for="first-title" class="mb-1.5 block text-sm font-bold text-[var(--burgundy)]">What was it?</label>
+          <input id="first-title" type="text" maxlength="120" placeholder="first time we…" class="field">
+          <p id="first-title-error" class="hand mt-1 text-[1.3rem] font-semibold text-[#b92c4e] hidden"></p>
+        </div>
+        <div>
+          <label for="first-detail" class="mb-1.5 block text-sm font-bold text-[var(--burgundy)]">A little detail <span class="font-semibold text-[#b96a82]">(optional)</span></label>
+          <input id="first-detail" type="text" maxlength="160" placeholder="the part I never want to forget" class="field">
+        </div>
+        <div>
+          <p class="mb-2 text-sm font-bold text-[var(--burgundy)]">Pick an emoji</p>
+          <div id="first-emoji-picker" class="flex flex-wrap gap-1.5"></div>
+        </div>
+        <p id="first-save-error" class="hand text-[1.35rem] font-semibold text-[#b92c4e] hidden"></p>
+        <div class="mt-6 flex flex-wrap items-center gap-3">
+          <button type="submit" id="first-save-btn" class="btn hand min-h-[44px] rounded-full bg-[var(--burgundy)] px-7 py-2 text-[1.55rem] font-bold leading-tight text-[#fff3e4] shadow-[0_10px_20px_rgba(109,18,38,.35)]">Add to our story</button>
+          <button type="button" onclick="closeModal('add-first-modal')" class="btn hand min-h-[44px] rounded-full bg-transparent px-6 py-2 text-[1.55rem] font-bold leading-tight text-[var(--burgundy)] ring-2 ring-[var(--burgundy)]/40 hover:bg-white">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- Add favourite modal -->
+<div id="add-fav-modal" class="hidden fixed inset-0 z-50 overflow-y-auto bg-[rgba(87,13,30,.55)] px-0 pt-[max(1rem,env(safe-area-inset-top))] backdrop-blur-[2px] sm:px-4 sm:pb-6">
+  <div class="flex min-h-full items-end justify-center sm:items-center">
+    <div class="modal-in relative w-full max-w-[460px] rounded-t-[28px] bg-[var(--paper)] px-6 pt-8 shadow-[0_28px_60px_rgba(87,13,30,.45)] ring-1 ring-[#e58aa5]/40 sm:rounded-[24px]" style="padding-bottom:calc(1.75rem + env(safe-area-inset-bottom))" onclick="event.stopPropagation()">
+      <span class="absolute left-1/2 top-2.5 h-1.5 w-11 -translate-x-1/2 rounded-full bg-[#f0c9d4] sm:hidden" aria-hidden="true"></span>
+      <svg width="64" height="64" viewBox="0 0 100 100" class="absolute -right-2 -top-2 rotate-12 opacity-90" aria-hidden="true"><ellipse cx="50" cy="26" rx="15" ry="24" fill="#f2a7bb" stroke="#d97b97" stroke-width="1.6"/><ellipse cx="50" cy="26" rx="15" ry="24" fill="#f2a7bb" stroke="#d97b97" stroke-width="1.6" transform="rotate(60 50 50)"/><ellipse cx="50" cy="26" rx="15" ry="24" fill="#f2a7bb" stroke="#d97b97" stroke-width="1.6" transform="rotate(120 50 50)"/><ellipse cx="50" cy="26" rx="15" ry="24" fill="#f2a7bb" stroke="#d97b97" stroke-width="1.6" transform="rotate(180 50 50)"/><ellipse cx="50" cy="26" rx="15" ry="24" fill="#f2a7bb" stroke="#d97b97" stroke-width="1.6" transform="rotate(240 50 50)"/><ellipse cx="50" cy="26" rx="15" ry="24" fill="#f2a7bb" stroke="#d97b97" stroke-width="1.6" transform="rotate(300 50 50)"/><circle cx="50" cy="50" r="12" fill="#f6c453" stroke="#d99a2b" stroke-width="1.6"/></svg>
+      <button type="button" onclick="closeModal('add-fav-modal')" aria-label="Close" class="btn absolute right-3 top-3 z-10 flex h-11 w-11 items-center justify-center rounded-full bg-[#fde7ec] text-[var(--burgundy)]">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+      <h3 class="hand pr-10 text-[2.2rem] font-bold leading-tight text-[var(--burgundy)]">What else does she love?</h3>
+      <form onsubmit="saveFav(event)" novalidate class="mt-4 space-y-4">
+        <p class="hand text-[1.35rem] font-semibold leading-tight text-[#b96a82]">saved for both of you, on every device 🤍</p>
+        <div>
+          <label for="fav-category" class="mb-1.5 block text-sm font-bold text-[var(--burgundy)]">Category</label>
+          <select id="fav-category" class="field">
+            <option>Food</option><option>Drink</option><option>Song</option><option>Movie or Show</option><option>Flower</option><option>Colour</option><option>Place</option><option>Comfort Thing</option><option>Activity</option><option>Other</option>
+          </select>
+        </div>
+        <div>
+          <label for="fav-name" class="mb-1.5 block text-sm font-bold text-[var(--burgundy)]">The favourite</label>
+          <input id="fav-name" type="text" maxlength="120" placeholder="she loves…" class="field">
+          <p id="fav-name-error" class="hand mt-1 text-[1.3rem] font-semibold text-[#b92c4e] hidden"></p>
+        </div>
+        <div>
+          <label for="fav-note" class="mb-1.5 block text-sm font-bold text-[var(--burgundy)]">A little note <span class="font-semibold text-[#b96a82]">(optional)</span></label>
+          <input id="fav-note" type="text" maxlength="160" placeholder="where from, or why" class="field">
+        </div>
+        <div>
+          <p class="mb-2 text-sm font-bold text-[var(--burgundy)]">Pick an emoji</p>
+          <div id="fav-emoji-picker" class="flex flex-wrap gap-1.5"></div>
+        </div>
+        <p id="fav-save-error" class="hand text-[1.35rem] font-semibold text-[#b92c4e] hidden"></p>
+        <div class="mt-6 flex flex-wrap items-center gap-3">
+          <button type="submit" id="fav-save-btn" class="btn hand min-h-[44px] rounded-full bg-[var(--burgundy)] px-7 py-2 text-[1.55rem] font-bold leading-tight text-[#fff3e4] shadow-[0_10px_20px_rgba(109,18,38,.35)]">Add to her favourites</button>
+          <button type="button" onclick="closeModal('add-fav-modal')" class="btn hand min-h-[44px] rounded-full bg-transparent px-6 py-2 text-[1.55rem] font-bold leading-tight text-[var(--burgundy)] ring-2 ring-[var(--burgundy)]/40 hover:bg-white">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- Delete confirmation modal -->
+<div id="delete-modal" class="hidden fixed inset-0 z-50 overflow-y-auto bg-[rgba(87,13,30,.55)] px-0 pt-[max(1rem,env(safe-area-inset-top))] backdrop-blur-[2px] sm:px-4 sm:pb-6">
+  <div class="flex min-h-full items-end justify-center sm:items-center">
+    <div class="modal-in relative w-full max-w-[460px] rounded-t-[28px] bg-[var(--paper)] px-6 pt-8 shadow-[0_28px_60px_rgba(87,13,30,.45)] ring-1 ring-[#e58aa5]/40 sm:rounded-[24px]" style="padding-bottom:calc(1.75rem + env(safe-area-inset-bottom))" onclick="event.stopPropagation()">
+      <span class="absolute left-1/2 top-2.5 h-1.5 w-11 -translate-x-1/2 rounded-full bg-[#f0c9d4] sm:hidden" aria-hidden="true"></span>
+      <button type="button" onclick="closeModal('delete-modal')" aria-label="Close" class="btn absolute right-3 top-3 z-10 flex h-11 w-11 items-center justify-center rounded-full bg-[#fde7ec] text-[var(--burgundy)]">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+      <h3 class="hand pr-10 text-[2.2rem] font-bold leading-tight text-[var(--burgundy)]">Remove this one?</h3>
+      <p id="delete-label" class="hand mt-3 text-[1.6rem] font-medium leading-snug text-[#6d2438]"></p>
+      <p id="delete-error" class="hand mt-2 text-[1.35rem] font-semibold text-[#b92c4e] hidden"></p>
+      <div class="mt-6 flex flex-wrap items-center gap-3">
+        <button type="button" id="delete-confirm-btn" onclick="confirmDelete()" class="btn hand min-h-[44px] rounded-full bg-[#b92c4e] px-7 py-2 text-[1.55rem] font-bold leading-tight text-white shadow-[0_10px_20px_rgba(185,44,78,.35)]">Yes, remove it</button>
+        <button type="button" onclick="closeModal('delete-modal')" class="btn hand min-h-[44px] rounded-full bg-transparent px-6 py-2 text-[1.55rem] font-bold leading-tight text-[var(--burgundy)] ring-2 ring-[var(--burgundy)]/40 hover:bg-white">Keep it</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Photo upload modal -->
+<div id="photo-modal" class="hidden fixed inset-0 z-50 overflow-y-auto bg-[rgba(87,13,30,.55)] px-0 pt-[max(1rem,env(safe-area-inset-top))] backdrop-blur-[2px] sm:px-4 sm:pb-6">
+  <div class="flex min-h-full items-end justify-center sm:items-center">
+    <div class="modal-in relative w-full max-w-[460px] rounded-t-[28px] bg-[var(--paper)] px-6 pt-8 shadow-[0_28px_60px_rgba(87,13,30,.45)] ring-1 ring-[#e58aa5]/40 sm:rounded-[24px]" style="padding-bottom:calc(1.75rem + env(safe-area-inset-bottom))" onclick="event.stopPropagation()">
+      <span class="absolute left-1/2 top-2.5 h-1.5 w-11 -translate-x-1/2 rounded-full bg-[#f0c9d4] sm:hidden" aria-hidden="true"></span>
+      <button type="button" onclick="closeModal('photo-modal')" aria-label="Close" class="btn absolute right-3 top-3 z-10 flex h-11 w-11 items-center justify-center rounded-full bg-[#fde7ec] text-[var(--burgundy)]">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+      <h3 id="photo-modal-title" class="hand pr-10 text-[2.2rem] font-bold leading-tight text-[var(--burgundy)]">Add photo</h3>
+      <p id="photo-modal-status" class="hand mt-2 text-[1.35rem] font-semibold leading-tight text-[#b96a82]">choose a photo of us 🤍</p>
+      <input type="file" id="photo-file-input" accept="image/*" class="hidden" onchange="handlePhotoFile(event)">
+      <div class="mt-4 flex flex-col gap-3">
+        <button type="button" id="photo-upload-btn" onclick="document.getElementById('photo-file-input').click()" class="btn hand min-h-[44px] rounded-full bg-[var(--burgundy)] px-7 py-2 text-[1.55rem] font-bold leading-tight text-[#fff3e4] shadow-[0_10px_20px_rgba(109,18,38,.35)]">Choose photo</button>
+        <button type="button" id="photo-remove-btn" onclick="removePhoto()" class="btn hand min-h-[44px] rounded-full bg-[#b92c4e] px-7 py-2 text-[1.55rem] font-bold leading-tight text-white shadow-[0_10px_20px_rgba(185,44,78,.35)] hidden">Remove photo</button>
+        <button type="button" onclick="closeModal('photo-modal')" class="btn hand min-h-[44px] rounded-full bg-transparent px-6 py-2 text-[1.55rem] font-bold leading-tight text-[var(--burgundy)] ring-2 ring-[var(--burgundy)]/40 hover:bg-white">Cancel</button>
+      </div>
+      <p id="photo-error" class="hand mt-2 text-[1.35rem] font-semibold text-[#b92c4e] hidden"></p>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ================================================================
+   CONFIG — fill in your Supabase credentials and couple code
+   ================================================================ */
+const SUPABASE_URL  = 'https://gssxfjsofqcttdvzntzs.supabase.co';
+const SUPABASE_KEY  = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imdzc3hmanNvZnFjdHRkdnpudHpzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY5MTg3MzYsImV4cCI6MjExMjQ5NDczNn0.mielzhtpCYjrSm1PP_xB62_AO2e-hgL9D5OqqjZ44nw';
+const EDIT_CODE     = '2608';
+/* ================================================================ */
+
+const DEMO_MODE = SUPABASE_URL === 'YOUR_SUPABASE_URL' || SUPABASE_KEY === 'YOUR_SUPABASE_ANON_KEY';
+let sb = null;
+if (!DEMO_MODE) {
+  sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+}
+
+/* ---- state ---- */
+let editUnlocked = false;
+let pendingEditAction = null;
+let currentPhotoSlot = null;
+let deleteTarget = null;
+let selectedFirstEmoji = '❤️';
+let selectedFavEmoji = '✨';
+let openedLetters = new Set();
+let letterScreen = 'entry';
+let hugCount = 0;
+let allFirsts = [];
+let allFavourites = [];
+let photoSlots = {};
+
+const EMOJI_CHOICES = ['❤️','🥰','💍','🌹','🌸','✨','☕','🍰','🎶','🎬','🏖️','🩷','💜','🤍','🍟','👠','🎨','🌙','🤝','🫶','📱','🗓️','🚆','🪔','⚡','💒'];
+const FAV_TONES = ['bg-[#fde7ec]','bg-[#efe8fb]','bg-[#fff3e4]','bg-[#fde7ec]','bg-[#efe8fb]','bg-[#fff3e4]','bg-[#fde7ec]','bg-[#efe8fb]'];
+
+const SEED_FIRSTS = [
+  {id:'seed-first-met',date_iso:'2026-08-02',date_label:'2nd Aug 2026',title:'First time we met',note:'',emoji:'🤝',is_seed:true},
+  {id:'seed-held-hands',date_iso:'2026-08-05',date_label:'5th Aug 2026',title:'First time we held hands',note:'',emoji:'🫶',is_seed:true},
+  {id:'seed-first-kiss',date_iso:'2026-08-06',date_label:'6th Aug 2026',title:'First time we kissed',note:'',emoji:'💋',is_seed:true},
+  {id:'seed-insta-launch',date_iso:'2026-08-11',date_label:'11th Aug 2026',title:'First Instagram hard launch',note:'',emoji:'📱',is_seed:true},
+  {id:'seed-surprise',date_iso:'2026-08-22',date_label:'22nd Aug 2026',title:'First surprise delivery',note:'chocolate truffle cake & red roses',emoji:'🎂🌹',is_seed:true},
+  {id:'seed-engagement',date_iso:'2026-08-30',date_label:'30th Aug 2026',title:'Ring exchange & engagement',note:'Grand Murli, Surat',emoji:'💍',is_seed:true},
+  {id:'seed-one-month',date_iso:'2026-09-05',date_label:'5th Sep 2026',title:'One-month anniversary',note:'',emoji:'🗓️',is_seed:true},
+  {id:'seed-bikaner-trip',date_iso:'2026-10-11',date_label:'11th to 15th Oct 2026',title:'First trip to Bikaner',note:'11th to 15th October 2026',emoji:'🚆',is_seed:true},
+  {id:'seed-karwa-chauth',date_iso:'2026-10-29',date_label:'29th Oct 2026',title:'First Karwa Chauth',note:'',emoji:'🪔',is_seed:true},
+  {id:'seed-first-fight',date_iso:'2026-11-07',date_label:'7th Nov 2026',title:'First fight',note:'and we still chose us',emoji:'⚡',is_seed:true},
+];
+
+const ORDERS = [
+  {item:'Cheese garlic roast',place:'Benne Dosas',important:'',query:'cheese garlic roast Benne Dosas'},
+  {item:'Dimsums',place:'The Nine',important:'',query:'dimsums The Nine Surat'},
+  {item:'Onion rings',place:'Social Nesco',important:'',query:'onion rings Social Nesco'},
+  {item:'Cheese garlic sticks',place:'Livestream',important:'',query:'cheese garlic sticks Livestream'},
+  {item:'Garlic sticks',place:"Domino's",important:'',query:'garlic sticks Dominos'},
+  {item:'Fries with ketchup & aloo tikki',place:'McD',important:'without tomatoes',query:'fries aloo tikki McDonalds'},
+];
+
+const PHOTO_SLOTS = [
+  {id:'hero',label:'hero photo'},
+  {id:'photo1',label:'photo 1',caption:'first meet'},
+  {id:'photo2',label:'photo 2',caption:'cake and red roses'},
+  {id:'photo3',label:'photo 3',caption:'engagement at Grand Murli'},
+  {id:'photo4',label:'photo 4',caption:'Bikaner trip'},
+  {id:'photo5',label:'photo 5',caption:'first Karwa Chauth'},
+  {id:'photo6',label:'photo 6',caption:'wedding, coming soon'},
+  {id:'argued',label:'argued photo'},
+  {id:'final',label:'final photo'},
+];
+
+const LETTERS = [
+  {id:'miss-me',label:'you miss me',title:'open when you miss me',art:'bear',
+    body:["Hey. If you're reading this, I'm probably not close enough right now — and honestly, I miss you too. Probably more.","Close your eyes for a second and imagine I'm right there, holding your hand like I always do, thumb going in little circles. That's me. I'm not going anywhere.","Distance is just a thing we have to get through sometimes. Us? We're not going anywhere either."],
+    signOff:'yours, even from far away — Chinmay'},
+  {id:'sad',label:"you're sad",title:"open when you're sad",art:'cat',
+    body:["Hey, love. Bad day? Or just a heavy one for no reason? Either way, you don't have to be okay right now. Not with me.","You are so much stronger and kinder and more loved than this feeling is letting you believe. This will pass. And until it does, I'm right here — no fixing, no rushing you, just here.","I'm so proud of you, even on the days you can't see why. Especially on those days."],
+    signOff:'always in your corner — Chinmay'},
+  {id:'happy',label:"you're happy",title:"open when you're happy",art:'bears',
+    body:["Okay wait — you're happy?? Tell me everything. Every tiny detail. Start from the beginning and don't skip the good parts.","Your happy is my favourite thing in the world. That smile, that energy — I want to hear it, see it, celebrate it with you like it's my own good news. Because honestly, it kind of is.","Whatever made today good, I hope tomorrow is even better. You deserve a whole run of days like this."],
+    signOff:'your biggest fan — Chinmay'},
+  {id:'hug',label:'you need a hug',title:'open when you need a hug',art:'hug',
+    body:["Come here. Arms around you, chin on your head, holding on a little longer than necessary. There. That's the one.","This hug has no expiry date and no limit on how many times you can use it. Bad day, good day, random Tuesday — it's always here, and so am I.","And the next time I see you, remind me. You have a real one waiting, and I fully intend to deliver."],
+    signOff:'hugging you from here — Chinmay'},
+  {id:'argued',label:'we argued',title:'open when we argued',art:'cat',
+    body:["Hey. Take a breath with me first. In… and out. Okay.","I don't like it when we're like this, and I know you don't either. But remember — it's never you versus me. It's us versus the problem, whatever the problem is.","I'm not going anywhere over an argument. I'd choose you again, and again, even on the hard days. Especially on the hard days. Let's talk when we're ready. I love you."],
+    signOff:'still yours — Chinmay'},
+];
+
+const HUG_MESSAGES = ["there. hug delivered. 🤍","another one? okay, come here.","you can have as many as you want.","still here. still hugging.","okay now I'm never letting go."];
+
+/* ---- helpers ---- */
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function dayDiff(isoFrom,toDate){const[y,m,d]=isoFrom.split('-').map(Number);const s=new Date(y,m-1,d);const t=new Date(toDate.getFullYear(),toDate.getMonth(),toDate.getDate());return Math.round((t-s)/864e5)}
+function prettyDate(iso){const[y,m,d]=iso.split('-').map(Number);if(!y||!m||!d)return iso;const months=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];const suf=d%10===1&&d!==11?'st':d%10===2&&d!==12?'nd':d%10===3&&d!==13?'rd':'th';return `${d}${suf} ${months[m-1]} ${y}`}
+function orderBtns(query,label){const q=encodeURIComponent(query);return `<div class="mt-3 flex gap-2"><a href="https://www.swiggy.com/search?query=${q}" target="_blank" rel="noopener noreferrer" aria-label="Order ${esc(label)} on Swiggy" class="order-btn bg-[#fc8019]"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg> Swiggy</a><a href="https://www.zomato.com/surat/search?q=${q}" target="_blank" rel="noopener noreferrer" aria-label="Order ${esc(label)} on Zomato" class="order-btn bg-[#e23744]"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg> Zomato</a></div>`}
+function uid(){return crypto.randomUUID?crypto.randomUUID():`k-${Date.now()}-${Math.random().toString(36).slice(2)}`}
+
+/* ---- counters ---- */
+function updateCounters(){
+  const now=new Date();
+  const days=dayDiff('2026-08-02',now);
+  document.getElementById('days-together').textContent=days>=0?days+1:Math.abs(days);
+  document.getElementById('days-label').textContent=days>=0?'days of us, and counting':'days until our story begins';
+  const wd=-dayDiff('2027-03-01',now);
+  const wl=wd>1?`${wd} days to go`:wd===1?'1 day to go':wd===0?"today is the day!":"we're married!";
+  document.getElementById('wedding-countdown').textContent=wl;
+  document.getElementById('finale-countdown').textContent=`1st & 2nd March 2027, Bikaner · ${wl}`;
+}
+
+/* ---- edit lock ---- */
+function requireEditLock(action){
+  if(editUnlocked){action();return}
+  pendingEditAction=action;
+  document.getElementById('edit-code-input').value='';
+  document.getElementById('edit-code-error').classList.add('hidden');
+  showModal('edit-code-modal');
+  setTimeout(()=>document.getElementById('edit-code-input').focus(),100);
+}
+function checkEditCode(e){
+  e.preventDefault();
+  const v=document.getElementById('edit-code-input').value;
+  if(v===EDIT_CODE){
+    editUnlocked=true;
+    closeModal('edit-code-modal');
+    if(pendingEditAction){pendingEditAction();pendingEditAction=null}
+  } else {
+    document.getElementById('edit-code-error').classList.remove('hidden');
+    document.getElementById('edit-code-input').value='';
+    document.getElementById('edit-code-input').focus();
+  }
+}
+
+/* ---- modal helpers ---- */
+function showModal(id){document.getElementById(id).classList.remove('hidden');document.body.style.overflow='hidden'}
+function closeModal(id){document.getElementById(id).classList.add('hidden');document.body.style.overflow=''}
+
+/* ---- floating hearts ---- */
+function initFloaters(){
+  const data=[{l:'6%',t:'12%',s:18,d:'0s',r:'-10deg',h:true},{l:'88%',t:'9%',s:15,d:'1.2s',r:'12deg',h:true},{l:'12%',t:'78%',s:14,d:'.6s',r:'8deg',h:false},{l:'90%',t:'72%',s:20,d:'1.8s',r:'-14deg',h:true},{l:'78%',t:'42%',s:12,d:'2.4s',r:'6deg',h:false},{l:'3%',t:'45%',s:12,d:'3s',r:'-6deg',h:true}];
+  const c=document.getElementById('floaters');
+  data.forEach(f=>{
+    if(f.h){c.insertAdjacentHTML('beforeend',`<svg class="floaty absolute text-[#e58aa5]/40" width="${f.s}" height="${f.s}" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" style="left:${f.l};top:${f.t};animation-delay:${f.d};--r:${f.r}"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>`)}
+    else{c.insertAdjacentHTML('beforeend',`<span class="floaty absolute block rounded-[80%_0_80%_0] bg-[#f2a7bb]/35" style="left:${f.l};top:${f.t};width:${f.s}px;height:${f.s*1.3}px;animation-delay:${f.d};--r:${f.r}"></span>`)}
+  });
+}
+
+/* ---- opening gate ---- */
+function openGate(){
+  const gate=document.getElementById('gate');
+  if(!gate||gate.classList.contains('pointer-events-none'))return;
+  const reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+  if(!reduced){
+    const colors=['#d94f70','#e58aa5','#b92c4e','#f2a7bb','#d9c8f2'];
+    const bc=document.getElementById('gate-bursts');
+    for(let i=0;i<18;i++){
+      const a=Math.random()*Math.PI*2,dist=90+Math.random()*170;
+      const dx=Math.cos(a)*dist,dy=Math.sin(a)*dist-70;
+      const rot=Math.random()*80-40,sz=14+Math.random()*20;
+      const col=colors[Math.floor(Math.random()*colors.length)];
+      bc.insertAdjacentHTML('beforeend',`<svg class="burst-heart pointer-events-none absolute left-1/2 top-1/2 z-20" width="${sz}" height="${sz}" viewBox="0 0 24 24" fill="${col}" stroke="${col}" stroke-width="2" style="--dx:${dx}px;--dy:${dy}px;--rot:${rot}deg;margin-left:${-sz/2}px;margin-top:${-sz/2}px"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>`);
+    }
+  }
+  window.scrollTo(0,0);
+  gate.classList.add('pointer-events-none','opacity-0');
+  gate.style.transitionDelay='280ms';
+  document.getElementById('gate-card').classList.add('-translate-y-9','scale-[1.03]','opacity-0');
+  setTimeout(()=>{gate.remove();document.body.style.overflow=''},reduced?320:1000);
+}
+document.body.style.overflow='hidden';
+
+/* ---- scroll reveal ---- */
+function initReveal(){
+  if(typeof IntersectionObserver==='undefined'){document.querySelectorAll('.reveal').forEach(el=>el.classList.add('is-visible'));return}
+  const io=new IntersectionObserver((entries)=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('is-visible');io.unobserve(e.target)}})},{threshold:0.08});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+}
+
+/* ---- render firsts ---- */
+function renderFirsts(){
+  const list=document.getElementById('firsts-list');
+  const sorted=[...allFirsts].sort((a,b)=>a.date_iso.localeCompare(b.date_iso));
+  let html='';
+  sorted.forEach(f=>{
+    const emojiClass=f.emoji.length>2?'text-[0.68rem] tracking-[-0.12em] sm:text-[0.82rem]':'text-[1.15rem] sm:text-[1.35rem]';
+    const delBtn=editUnlocked?`<button type="button" onclick="askDeleteFirst('${esc(f.id)}','${esc(f.title)}')" aria-label="Delete ${esc(f.title)}" class="btn absolute right-2.5 top-2.5 flex h-11 w-11 items-center justify-center rounded-full bg-[#fde7ec] text-[#b92c4e]"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/></svg></button>`:'';
+    html+=`<li class="relative pl-14 sm:pl-[68px]" id="first-${esc(f.id)}"><span class="absolute left-0 top-4 flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-[#fde7ec] to-[#efe8fb] leading-none shadow-[0_6px_14px_rgba(109,18,38,.16)] ring-2 ring-[var(--gold)]/60 sm:h-12 sm:w-12 ${emojiClass}" aria-hidden="true">${f.emoji}</span><article class="glass-card relative rounded-[24px] px-5 py-4">${delBtn}<p class="pr-12 text-[11px] font-bold uppercase tracking-[.18em] text-[var(--gold)]">${esc(f.date_label)}</p><h3 class="serif mt-0.5 pr-12 text-[1.55rem] font-semibold leading-snug text-[var(--burgundy)]">${esc(f.title)}</h3>${f.note?`<p class="hand mt-0.5 text-[1.4rem] font-medium leading-snug text-[#a04a61]">${esc(f.note)}</p>`:''}</article></li>`;
+  });
+  // upcoming wedding card
+  html+=`<li class="relative pl-14 sm:pl-[68px]"><span class="absolute left-0 top-4 flex h-10 w-10 items-center justify-center rounded-full bg-[var(--burgundy)] shadow-[0_8px_18px_rgba(109,18,38,.4)] ring-2 ring-[var(--gold)] sm:h-12 sm:w-12" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#e8cf9e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/><path d="M20 3v4"/><path d="M22 5h-4"/><path d="M4 17v2"/><path d="M5 18H3"/></svg></span><article class="stitched-gold relative rounded-[24px] border-2 border-dashed border-[var(--gold)] bg-[#fff8ec] px-5 py-5 text-center shadow-[0_14px_30px_rgba(201,154,74,.22)]"><svg width="34" height="21" viewBox="0 0 60 38" class="absolute right-4 top-3 rotate-6" aria-hidden="true"><path d="M30 19 L6 5 Q2 19 6 33 Z" fill="#f2a7bb" stroke="#d97b97" stroke-width="1.6"/><path d="M30 19 L54 5 Q58 19 54 33 Z" fill="#d9c8f2" stroke="#b39ddb" stroke-width="1.6"/><path d="M27 24 L21 36 M33 24 L39 36" stroke="#d97b97" stroke-width="2.4" stroke-linecap="round"/><circle cx="30" cy="19" r="5.5" fill="#d94f70"/></svg><p class="hand text-[1.6rem] font-semibold leading-none text-[#b96a82]">and next up…</p><h3 class="serif mt-1 text-[2rem] font-bold leading-tight text-[var(--burgundy)]"><span aria-hidden="true">💒 </span>Upcoming wedding</h3><p class="mt-1 text-sm font-bold uppercase tracking-[.16em] text-[var(--gold)]">1st &amp; 2nd March 2027, Bikaner</p></article></li>`;
+  list.innerHTML=html;
+}
+
+/* ---- render favourites ---- */
+function renderFavourites(){
+  const grid=document.getElementById('favourites-grid');
+  let html='';
+  // featured card
+  html+=`<article class="stitched relative col-span-2 overflow-hidden rounded-[24px] px-6 pb-12 pt-7 shadow-[0_16px_32px_rgba(109,18,38,.2)] md:row-span-2 md:flex md:flex-col md:justify-center" style="background:linear-gradient(140deg,#fbd3dd 0%,#f3c6e0 48%,#d9c8f2 100%)"><svg width="76" height="76" viewBox="0 0 100 100" class="absolute -right-3 -top-3 opacity-70" aria-hidden="true"><ellipse cx="50" cy="26" rx="15" ry="24" fill="#f2a7bb" stroke="#d97b97" stroke-width="1.6"/><ellipse cx="50" cy="26" rx="15" ry="24" fill="#f2a7bb" stroke="#d97b97" stroke-width="1.6" transform="rotate(60 50 50)"/><ellipse cx="50" cy="26" rx="15" ry="24" fill="#f2a7bb" stroke="#d97b97" stroke-width="1.6" transform="rotate(120 50 50)"/><ellipse cx="50" cy="26" rx="15" ry="24" fill="#f2a7bb" stroke="#d97b97" stroke-width="1.6" transform="rotate(180 50 50)"/><ellipse cx="50" cy="26" rx="15" ry="24" fill="#f2a7bb" stroke="#d97b97" stroke-width="1.6" transform="rotate(240 50 50)"/><ellipse cx="50" cy="26" rx="15" ry="24" fill="#f2a7bb" stroke="#d97b97" stroke-width="1.6" transform="rotate(300 50 50)"/><circle cx="50" cy="50" r="12" fill="#f6c453" stroke="#d99a2b" stroke-width="1.6"/></svg><p class="text-[11px] font-bold uppercase tracking-[.2em] text-[var(--burgundy)]/70">the cutest thing</p><p class="hand mt-1 text-[clamp(2.6rem,10vw,3.8rem)] font-bold leading-none text-[var(--burgundy)]">her laugh 🥰</p><p class="hand mt-2 max-w-[30ch] text-[1.4rem] font-medium leading-snug text-[#8a4356]">my favourite sound in the whole world</p></article>`;
+
+  // seed favourites
+  const seeds=allFavourites.filter(f=>f.is_seed).sort((a,b)=>(a.sort_order||0)-(b.sort_order||0));
+  seeds.forEach((fav,i)=>{
+    const dd=fav.display_data||{};
+    const wide=dd.wide||!!dd.rows;
+    const tone=FAV_TONES[i%FAV_TONES.length];
+    const link=dd.link||null;
+    const delBtn=editUnlocked?`<button type="button" onclick="event.preventDefault();event.stopPropagation();askDeleteFav('${esc(fav.id)}','${esc(fav.value||fav.category)}')" aria-label="Delete" class="btn absolute right-2 top-2 z-20 flex h-11 w-11 items-center justify-center rounded-full bg-white/80 text-[#b92c4e]"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg></button>`:''
+    let inner='';
+
+    if(dd.rows){
+      inner+=`<h3 class="serif text-[1.35rem] font-semibold leading-snug text-[var(--burgundy)]"><span aria-hidden="true">${fav.emoji} </span>${esc(fav.category)}</h3><ul class="mt-2 space-y-4">`;
+      dd.rows.forEach(r=>{
+        inner+=`<li><p class="serif text-[1.2rem] font-semibold leading-snug text-[var(--burgundy)]">${esc(r.item)}</p>${r.note?`<p class="hand text-[1.25rem] font-medium leading-snug text-[#a04a61]">${esc(r.note)}</p>`:''}${orderBtns(r.query,r.item)}</li>`;
+      });
+      inner+='</ul>';
+    } else if(dd.chips){
+      inner+=`<h3 class="serif text-[1.35rem] font-semibold leading-snug text-[var(--burgundy)]"><span aria-hidden="true">${fav.emoji} </span>${esc(fav.category)}</h3><h3 class="serif mt-1 text-[1.35rem] font-semibold leading-snug text-[var(--burgundy)]"><span aria-hidden="true">${fav.emoji} </span>watched &amp; watchlist</h3><div class="mt-2.5 flex flex-wrap gap-1.5">`;
+      dd.chips.forEach(c=>{inner+=`<span class="rounded-full bg-white/75 px-2.5 py-1 text-[12px] font-bold leading-tight text-[var(--burgundy)] ring-1 ring-[var(--gold)]/45">${esc(c)}</span>`});
+      inner+='</div>';
+    } else if(dd.lines){
+      inner+=`<p class="text-[10px] font-bold uppercase tracking-[.18em] text-[var(--gold)]">${esc(fav.category)}</p><h3 class="serif mt-1 text-[1.35rem] font-semibold leading-snug text-[var(--burgundy)]"><span aria-hidden="true">${fav.emoji} </span>${esc(dd.lines[0])}</h3>`;
+      if(dd.lines[1])inner+=`<p class="serif mt-0.5 text-[1.2rem] font-semibold leading-snug text-[#8a4356]">${esc(dd.lines[1])}</p>`;
+      if(fav.note)inner+=`<p class="hand mt-1 text-[1.3rem] font-medium leading-snug text-[#a04a61]">${esc(fav.note)}</p>`;
+    } else if(dd.handLabel){
+      inner+=`<p class="hand text-[1.4rem] font-bold leading-tight text-[#b92c4e]">${esc(fav.category)}</p><h3 class="serif mt-1 text-[1.35rem] font-semibold leading-snug text-[var(--burgundy)]"><span aria-hidden="true">${fav.emoji} </span>${esc(fav.value)}</h3>`;
+      if(fav.note)inner+=`<p class="hand mt-1 text-[1.3rem] font-medium leading-snug text-[#a04a61]">${esc(fav.note)}</p>`;
+      if(link)inner+=`<p class="mt-2.5 inline-flex items-center gap-1.5 rounded-full bg-[var(--burgundy)] px-3 py-1.5 text-[11px] font-bold uppercase tracking-wide text-[#fff3e4]"><svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" stroke="none"><polygon points="6 3 20 12 6 21 6 3"/></svg> Apple Music</p>`;
+    } else {
+      inner+=`<p class="text-[10px] font-bold uppercase tracking-[.18em] text-[var(--gold)]">${esc(fav.category)}</p><h3 class="serif mt-1 text-[1.35rem] font-semibold leading-snug text-[var(--burgundy)]"><span aria-hidden="true">${fav.emoji} </span>${esc(fav.value)}</h3>`;
+      if(dd.swatches&&dd.swatches.length){
+        inner+='<p class="mt-2.5 flex items-center gap-2">';
+        dd.swatches.forEach(c=>{inner+=`<span class="h-7 w-7 rounded-full shadow-inner ring-2 ring-white" style="background:${c}" aria-hidden="true"></span>`});
+        inner+='</p>';
+      }
+      if(fav.note)inner+=`<p class="hand mt-1 text-[1.3rem] font-medium leading-snug text-[#a04a61]">${esc(fav.note)}</p>`;
+      if(link)inner+=`<p class="mt-2.5 inline-flex items-center gap-1.5 rounded-full bg-[var(--burgundy)] px-3 py-1.5 text-[11px] font-bold uppercase tracking-wide text-[#fff3e4]"><svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" stroke="none"><polygon points="6 3 20 12 6 21 6 3"/></svg> Apple Music</p>`;
+    }
+
+    if(link){
+      html+=`<article class="${tone} fav-card relative rounded-[24px] px-4 py-4 ${wide?'col-span-2':''}">${delBtn}<a href="${esc(link)}" target="_blank" rel="noopener noreferrer" class="absolute inset-0 z-10 rounded-[24px]"></a>${inner}</article>`;
+    } else {
+      html+=`<article class="${tone} fav-card relative rounded-[24px] px-4 py-4 ${wide?'col-span-2':''}">${delBtn}${inner}</article>`;
+    }
+  });
+
+  // user-added favourites
+  const added=allFavourites.filter(f=>!f.is_seed);
+  added.forEach((fav,i)=>{
+    const tone=FAV_TONES[(i+3)%FAV_TONES.length];
+    const delBtn=editUnlocked?`<button type="button" onclick="askDeleteFav('${esc(fav.id)}','${esc(fav.value)}')" aria-label="Delete" class="btn absolute right-2 top-2 flex h-11 w-11 items-center justify-center rounded-full bg-white/80 text-[#b92c4e]"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg></button>`:''
+    html+=`<article id="fav-${esc(fav.id)}" class="${tone} fav-card relative rounded-[24px] px-4 py-4">${delBtn}<p class="pr-12 text-[10px] font-bold uppercase tracking-[.18em] text-[var(--gold)]">${esc(fav.category)}</p><h3 class="serif mt-1 pr-10 text-[1.35rem] font-semibold leading-snug text-[var(--burgundy)]"><span aria-hidden="true">${fav.emoji} </span>${esc(fav.value)}</h3>${fav.note?`<p class="hand mt-1 text-[1.3rem] font-medium leading-snug text-[#a04a61]">${esc(fav.note)}</p>`:''}</article>`;
+  });
+
+  grid.innerHTML=html;
+}
+
+/* ---- render orders ---- */
+function renderOrders(){
+  const list=document.getElementById('orders-list');
+  list.innerHTML=ORDERS.map(o=>`<li><div class="flex items-baseline gap-2"><span class="min-w-0"><span class="serif text-[1.35rem] font-semibold leading-snug text-[var(--burgundy)]">${esc(o.item)}</span>${o.important?`<span class="ml-2 inline-block rounded-full bg-[#b92c4e] px-2.5 py-0.5 align-middle text-[11px] font-bold uppercase tracking-wide text-white">${esc(o.important)}!</span>`:''}</span><span class="mx-1 min-w-4 flex-1 border-b-2 border-dotted border-[#e5b8c6]" aria-hidden="true"></span><span class="hand shrink-0 text-[1.4rem] font-semibold leading-none text-[#a04a61]">${esc(o.place)}</span></div>${orderBtns(o.query,o.item+' from '+o.place)}</li>`).join('');
+}
+
+/* ---- render moments (photo polaroids) ---- */
+function renderMoments(){
+  const grid=document.getElementById('moments-grid');
+  const captions=['first meet','cake and red roses','engagement at Grand Murli','Bikaner trip','first Karwa Chauth','wedding, coming soon'];
+  const rotates=['-2.5deg','2deg','-1.5deg','2.5deg','-2deg','1.5deg'];
+  grid.innerHTML=captions.map((cap,i)=>{
+    const slotId='photo'+(i+1);
+    const photo=photoSlots[slotId];
+    const alt=i%2===1;
+    return `<figure class="polaroid relative bg-white p-3 pb-3 shadow-[0_16px_30px_rgba(109,18,38,.20)] ring-1 ring-black/5 cursor-pointer" style="transform:rotate(${rotates[i]})" onclick="handlePhotoSlot('${slotId}')"><span class="washi" aria-hidden="true"></span><div class="${alt?'photo-placeholder-alt':'photo-placeholder'} relative flex aspect-square flex-col items-center justify-center gap-2 overflow-hidden">${photo?`<img src="${esc(photo.photo_url)}" class="photo-slot-img" alt="${esc(cap)}">`:`<span class="pointer-events-none absolute inset-2 rounded-[4px] border border-dashed border-[var(--gold)]/80" aria-hidden="true"></span><svg width="30" height="30" viewBox="0 0 24 24" fill="#d94f70" stroke="#d94f70" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg><span class="hand px-2 text-center text-[1.35rem] font-semibold leading-none text-[var(--burgundy)]/80">our photo here</span>`}</div><figcaption class="pt-2.5 text-center"><span class="hand block text-[1.45rem] font-semibold leading-tight text-[#8a4356]">${esc(cap)}</span><span class="mt-1 block pl-[.28em] text-[10px] font-bold uppercase leading-none tracking-[.28em] text-[#b96a82]/85">photo ${i+1}</span></figcaption></figure>`;
+  }).join('');
+}
+
+/* ---- render letters ---- */
+function bearSVG(){return '<svg viewBox="0 0 130 145" style="width:min(46vw,170px)"><circle cx="34" cy="30" r="15" fill="#b07a4f"/><circle cx="86" cy="30" r="15" fill="#b07a4f"/><circle cx="34" cy="30" r="7" fill="#e8c39a"/><circle cx="86" cy="30" r="7" fill="#e8c39a"/><ellipse cx="60" cy="108" rx="34" ry="30" fill="#b07a4f"/><ellipse cx="60" cy="112" rx="19" ry="18" fill="#eed3ae"/><circle cx="60" cy="58" r="36" fill="#c08a5c"/><ellipse cx="60" cy="70" rx="16" ry="12" fill="#eed3ae"/><ellipse cx="60" cy="64" rx="6" ry="4.5" fill="#5a3421"/><path d="M52 74 Q60 81 68 74" fill="none" stroke="#5a3421" stroke-width="2.4" stroke-linecap="round"/><circle cx="46" cy="54" r="3.6" fill="#3a2114"/><circle cx="74" cy="54" r="3.6" fill="#3a2114"/><circle cx="47.4" cy="52.6" r="1.2" fill="#fff"/><circle cx="75.4" cy="52.6" r="1.2" fill="#fff"/><ellipse cx="36" cy="66" rx="7" ry="4.5" fill="#f2a7bb" opacity=".85"/><ellipse cx="84" cy="66" rx="7" ry="4.5" fill="#f2a7bb" opacity=".85"/><ellipse cx="28" cy="100" rx="10" ry="16" fill="#b07a4f" transform="rotate(24 28 100)"/><ellipse cx="92" cy="100" rx="10" ry="16" fill="#b07a4f" transform="rotate(-24 92 100)"/><path d="M98 128 L104 104" stroke="#7ba05b" stroke-width="3.4" stroke-linecap="round"/><g transform="translate(106 98)"><circle cx="0" cy="-7" r="6" fill="#f2a7bb"/><circle cx="6.66" cy="2.16" r="6" fill="#f2a7bb"/><circle cx="4.11" cy="8.66" r="6" fill="#f2a7bb"/><circle cx="-4.11" cy="8.66" r="6" fill="#f2a7bb"/><circle cx="-6.66" cy="2.16" r="6" fill="#f2a7bb"/><circle r="4" fill="#f6c453"/></g></svg>'}
+function catSVG(sad){return `<svg viewBox="0 0 130 145" style="width:min(46vw,170px)"><g><path d="M92 118 Q122 112 116 82" fill="none" stroke="#e8e2da" stroke-width="13" stroke-linecap="round"/><path d="M92 118 Q122 112 116 82" fill="none" stroke="#cbb9a8" stroke-width="13" stroke-linecap="round" stroke-dasharray="0 26 10 60"/><ellipse cx="60" cy="110" rx="32" ry="27" fill="#f3ede4"/><path d="M30 42 L26 12 L52 28 Z" fill="#f3ede4"/><path d="M90 42 L94 12 L68 28 Z" fill="#f3ede4"/><path d="M33 36 L31 20 L46 29 Z" fill="#f2a7bb"/><path d="M87 36 L89 20 L74 29 Z" fill="#f2a7bb"/><circle cx="60" cy="60" r="35" fill="#f7f1e7"/><path d="M48 30 q3 6 0 11 M60 27 q3 6 0 11 M72 30 q3 6 0 11" stroke="#cbb9a8" stroke-width="3" fill="none" stroke-linecap="round"/>${sad?'<path d="M38 58 q6 -5 12 0 M70 58 q6 -5 12 0" stroke="#4a382c" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M54 78 Q60 73 66 78" stroke="#4a382c" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M34 66 q-4 9 1 13 q6 -4 3 -13 Z" fill="#9fd3e8"/>':'<circle cx="47" cy="58" r="3.6" fill="#4a382c"/><circle cx="73" cy="58" r="3.6" fill="#4a382c"/><circle cx="48.4" cy="56.6" r="1.2" fill="#fff"/><circle cx="74.4" cy="56.6" r="1.2" fill="#fff"/><path d="M54 72 Q60 78 66 72" stroke="#4a382c" stroke-width="2.4" fill="none" stroke-linecap="round"/>'}<path d="M56 67 h8 l-4 5 Z" fill="#e58aa5"/><ellipse cx="35" cy="69" rx="7" ry="4.5" fill="#f2a7bb" opacity=".9"/><ellipse cx="85" cy="69" rx="7" ry="4.5" fill="#f2a7bb" opacity=".9"/><path d="M14 62 h16 M16 72 l15 -3 M106 62 H90 M104 72 l-15 -3" stroke="#cbb9a8" stroke-width="2" stroke-linecap="round"/><ellipse cx="42" cy="132" rx="11" ry="6" fill="#f7f1e7"/><ellipse cx="78" cy="132" rx="11" ry="6" fill="#f7f1e7"/></g></svg>`}
+function bearCoupleSVG(){return '<svg viewBox="0 0 250 150" class="w-[min(78vw,300px)]"><g><circle cx="34" cy="30" r="15" fill="#b07a4f"/><circle cx="86" cy="30" r="15" fill="#b07a4f"/><circle cx="34" cy="30" r="7" fill="#e8c39a"/><circle cx="86" cy="30" r="7" fill="#e8c39a"/><ellipse cx="60" cy="108" rx="34" ry="30" fill="#b07a4f"/><ellipse cx="60" cy="112" rx="19" ry="18" fill="#eed3ae"/><circle cx="60" cy="58" r="36" fill="#c08a5c"/><ellipse cx="60" cy="70" rx="16" ry="12" fill="#eed3ae"/><ellipse cx="60" cy="64" rx="6" ry="4.5" fill="#5a3421"/><path d="M52 74 Q60 81 68 74" fill="none" stroke="#5a3421" stroke-width="2.4" stroke-linecap="round"/><circle cx="46" cy="54" r="3.6" fill="#3a2114"/><circle cx="74" cy="54" r="3.6" fill="#3a2114"/><circle cx="47.4" cy="52.6" r="1.2" fill="#fff"/><circle cx="75.4" cy="52.6" r="1.2" fill="#fff"/><ellipse cx="36" cy="66" rx="7" ry="4.5" fill="#f2a7bb" opacity=".85"/><ellipse cx="84" cy="66" rx="7" ry="4.5" fill="#f2a7bb" opacity=".85"/><ellipse cx="28" cy="100" rx="10" ry="16" fill="#b07a4f" transform="rotate(24 28 100)"/><ellipse cx="92" cy="100" rx="10" ry="16" fill="#b07a4f" transform="rotate(-24 92 100)"/></g><g transform="translate(130 0) scale(-1 1) translate(-120 0)"><circle cx="34" cy="30" r="15" fill="#b07a4f"/><circle cx="86" cy="30" r="15" fill="#b07a4f"/><circle cx="34" cy="30" r="7" fill="#e8c39a"/><circle cx="86" cy="30" r="7" fill="#e8c39a"/><ellipse cx="60" cy="108" rx="34" ry="30" fill="#b07a4f"/><ellipse cx="60" cy="112" rx="19" ry="18" fill="#eed3ae"/><circle cx="60" cy="58" r="36" fill="#c08a5c"/><ellipse cx="60" cy="70" rx="16" ry="12" fill="#eed3ae"/><ellipse cx="60" cy="64" rx="6" ry="4.5" fill="#5a3421"/><path d="M52 74 Q60 81 68 74" fill="none" stroke="#5a3421" stroke-width="2.4" stroke-linecap="round"/><circle cx="46" cy="54" r="3.6" fill="#3a2114"/><circle cx="74" cy="54" r="3.6" fill="#3a2114"/><circle cx="47.4" cy="52.6" r="1.2" fill="#fff"/><circle cx="75.4" cy="52.6" r="1.2" fill="#fff"/><ellipse cx="36" cy="66" rx="7" ry="4.5" fill="#f2a7bb" opacity=".85"/><ellipse cx="84" cy="66" rx="7" ry="4.5" fill="#f2a7bb" opacity=".85"/><ellipse cx="28" cy="100" rx="10" ry="16" fill="#b07a4f" transform="rotate(24 28 100)"/><ellipse cx="92" cy="100" rx="10" ry="16" fill="#b07a4f" transform="rotate(-24 92 100)"/><g transform="translate(88 18)"><path d="M0 0 L-14 -8 L-14 8 Z M0 0 L14 -8 L14 8 Z" fill="#d94f70"/><circle r="4.5" fill="#b92c4e"/></g></g><path d="M125 138 L112 104 M125 138 L125 100 M125 138 L138 104" stroke="#7ba05b" stroke-width="3.4" stroke-linecap="round"/><g transform="translate(110 98)"><circle cx="0" cy="-7" r="6" fill="#f2a7bb"/><circle cx="6.66" cy="2.16" r="6" fill="#f2a7bb"/><circle cx="4.11" cy="8.66" r="6" fill="#f2a7bb"/><circle cx="-4.11" cy="8.66" r="6" fill="#f2a7bb"/><circle cx="-6.66" cy="2.16" r="6" fill="#f2a7bb"/><circle r="4" fill="#f6c453"/></g><g transform="translate(125 92)"><circle cx="0" cy="-7" r="6" fill="#f2a7bb"/><circle cx="6.66" cy="2.16" r="6" fill="#f2a7bb"/><circle cx="4.11" cy="8.66" r="6" fill="#f2a7bb"/><circle cx="-4.11" cy="8.66" r="6" fill="#f2a7bb"/><circle cx="-6.66" cy="2.16" r="6" fill="#f2a7bb"/><circle r="4" fill="#f6c453"/></g><g transform="translate(140 98)"><circle cx="0" cy="-7" r="6" fill="#f2a7bb"/><circle cx="6.66" cy="2.16" r="6" fill="#f2a7bb"/><circle cx="4.11" cy="8.66" r="6" fill="#f2a7bb"/><circle cx="-4.11" cy="8.66" r="6" fill="#f2a7bb"/><circle cx="-6.66" cy="2.16" r="6" fill="#f2a7bb"/><circle r="4" fill="#f6c453"/></g><path d="M125 84 c-3-6-14-4-14 3 0 6 8 9 14 14 6-5 14-8 14-14 0-7-11-9-14-3Z" fill="#d94f70"/></svg>'}
+function huggingBearsSVG(){return '<svg viewBox="0 0 250 150" class="w-[min(78vw,300px)]"><g transform="translate(18 0)"><circle cx="34" cy="30" r="15" fill="#b07a4f"/><circle cx="86" cy="30" r="15" fill="#b07a4f"/><circle cx="34" cy="30" r="7" fill="#e8c39a"/><circle cx="86" cy="30" r="7" fill="#e8c39a"/><ellipse cx="60" cy="108" rx="34" ry="30" fill="#b07a4f"/><ellipse cx="60" cy="112" rx="19" ry="18" fill="#eed3ae"/><circle cx="60" cy="58" r="36" fill="#c08a5c"/><ellipse cx="60" cy="70" rx="16" ry="12" fill="#eed3ae"/><ellipse cx="60" cy="64" rx="6" ry="4.5" fill="#5a3421"/><path d="M52 74 Q60 81 68 74" fill="none" stroke="#5a3421" stroke-width="2.4" stroke-linecap="round"/><circle cx="46" cy="54" r="3.6" fill="#3a2114"/><circle cx="74" cy="54" r="3.6" fill="#3a2114"/><circle cx="47.4" cy="52.6" r="1.2" fill="#fff"/><circle cx="75.4" cy="52.6" r="1.2" fill="#fff"/><ellipse cx="36" cy="66" rx="7" ry="4.5" fill="#f2a7bb" opacity=".85"/><ellipse cx="84" cy="66" rx="7" ry="4.5" fill="#f2a7bb" opacity=".85"/><ellipse cx="28" cy="100" rx="10" ry="16" fill="#b07a4f" transform="rotate(24 28 100)"/><ellipse cx="92" cy="100" rx="10" ry="16" fill="#b07a4f" transform="rotate(-24 92 100)"/></g><g transform="translate(112 0) scale(-1 1) translate(-120 0)"><circle cx="34" cy="30" r="15" fill="#b07a4f"/><circle cx="86" cy="30" r="15" fill="#b07a4f"/><circle cx="34" cy="30" r="7" fill="#e8c39a"/><circle cx="86" cy="30" r="7" fill="#e8c39a"/><ellipse cx="60" cy="108" rx="34" ry="30" fill="#b07a4f"/><ellipse cx="60" cy="112" rx="19" ry="18" fill="#eed3ae"/><circle cx="60" cy="58" r="36" fill="#c08a5c"/><ellipse cx="60" cy="70" rx="16" ry="12" fill="#eed3ae"/><ellipse cx="60" cy="64" rx="6" ry="4.5" fill="#5a3421"/><path d="M52 74 Q60 81 68 74" fill="none" stroke="#5a3421" stroke-width="2.4" stroke-linecap="round"/><circle cx="46" cy="54" r="3.6" fill="#3a2114"/><circle cx="74" cy="54" r="3.6" fill="#3a2114"/><circle cx="47.4" cy="52.6" r="1.2" fill="#fff"/><circle cx="75.4" cy="52.6" r="1.2" fill="#fff"/><ellipse cx="36" cy="66" rx="7" ry="4.5" fill="#f2a7bb" opacity=".85"/><ellipse cx="84" cy="66" rx="7" ry="4.5" fill="#f2a7bb" opacity=".85"/><ellipse cx="28" cy="100" rx="10" ry="16" fill="#b07a4f" transform="rotate(24 28 100)"/><ellipse cx="92" cy="100" rx="10" ry="16" fill="#b07a4f" transform="rotate(-24 92 100)"/><g transform="translate(88 18)"><path d="M0 0 L-14 -8 L-14 8 Z M0 0 L14 -8 L14 8 Z" fill="#d94f70"/><circle r="4.5" fill="#b92c4e"/></g></g><ellipse cx="112" cy="102" rx="26" ry="11" fill="#a06a3f" transform="rotate(18 112 102)"/><ellipse cx="140" cy="102" rx="26" ry="11" fill="#a06a3f" transform="rotate(-18 140 102)"/><path d="M125 30 c-4-8-18-5-18 4 0 8 10 12 18 18 8-6 18-10 18-18 0-9-14-12-18-4Z" fill="#d94f70"/><path d="M84 18 c-2.4-5-11-3-11 2.4 0 5 6 7.4 11 11 5-3.6 11-6 11-11C95 15 86.4 13 84 18Z" fill="#f2a7bb"/><path d="M168 14 c-2.4-5-11-3-11 2.4 0 5 6 7.4 11 11 5-3.6 11-6 11-11 0-5.4-8.6-7.4-11-2.4Z" fill="#f2a7bb"/></svg>'}
+function artForLetter(art){if(art==='bears')return bearCoupleSVG();if(art==='hug')return huggingBearsSVG();if(art==='cat')return catSVG(false);return bearSVG()}
+function artForLetterSad(art){if(art==='cat')return catSVG(true);return bearSVG()}
+
+function renderLetters(){
+  const c=document.getElementById('letters-container');
+  const tilts=['-1.6deg','1.4deg','-1deg','1.8deg','-1.4deg'];
+  const openCount=openedLetters.size;
+  const total=LETTERS.length;
+
+  if(letterScreen==='entry'){
+    c.innerHTML=`<div class="relative overflow-x-clip rounded-[28px] bg-[var(--paper)] px-5 py-10 text-center shadow-[0_18px_38px_rgba(109,18,38,.14)] ring-1 ring-[#e58aa5]/35 sm:px-10 sm:py-12"><svg width="78" height="78" viewBox="0 0 100 100" class="absolute -right-2 -top-2 rotate-12 opacity-90" aria-hidden="true"><ellipse cx="50" cy="26" rx="15" ry="24" fill="#f2a7bb" stroke="#d97b97" stroke-width="1.6"/><ellipse cx="50" cy="26" rx="15" ry="24" fill="#f2a7bb" stroke="#d97b97" stroke-width="1.6" transform="rotate(60 50 50)"/><ellipse cx="50" cy="26" rx="15" ry="24" fill="#f2a7bb" stroke="#d97b97" stroke-width="1.6" transform="rotate(120 50 50)"/><ellipse cx="50" cy="26" rx="15" ry="24" fill="#f2a7bb" stroke="#d97b97" stroke-width="1.6" transform="rotate(180 50 50)"/><ellipse cx="50" cy="26" rx="15" ry="24" fill="#f2a7bb" stroke="#d97b97" stroke-width="1.6" transform="rotate(240 50 50)"/><ellipse cx="50" cy="26" rx="15" ry="24" fill="#f2a7bb" stroke="#d97b97" stroke-width="1.6" transform="rotate(300 50 50)"/><circle cx="50" cy="50" r="12" fill="#f6c453" stroke="#d99a2b" stroke-width="1.6"/></svg><svg width="56" height="56" viewBox="0 0 100 100" class="absolute -bottom-3 -left-3 -rotate-12 opacity-70" aria-hidden="true"><ellipse cx="50" cy="26" rx="15" ry="24" fill="#f2a7bb" stroke="#d97b97" stroke-width="1.6"/><ellipse cx="50" cy="26" rx="15" ry="24" fill="#f2a7bb" stroke="#d97b97" stroke-width="1.6" transform="rotate(60 50 50)"/><ellipse cx="50" cy="26" rx="15" ry="24" fill="#f2a7bb" stroke="#d97b97" stroke-width="1.6" transform="rotate(120 50 50)"/><ellipse cx="50" cy="26" rx="15" ry="24" fill="#f2a7bb" stroke="#d97b97" stroke-width="1.6" transform="rotate(180 50 50)"/><ellipse cx="50" cy="26" rx="15" ry="24" fill="#f2a7bb" stroke="#d97b97" stroke-width="1.6" transform="rotate(240 50 50)"/><ellipse cx="50" cy="26" rx="15" ry="24" fill="#f2a7bb" stroke="#d97b97" stroke-width="1.6" transform="rotate(300 50 50)"/><circle cx="50" cy="50" r="12" fill="#f6c453" stroke="#d99a2b" stroke-width="1.6"/></svg><p class="hand text-[1.35rem] font-semibold text-[#c06a84]">for Bhavya 💜</p><h2 class="hand mt-1 text-[clamp(2.8rem,11vw,4rem)] font-bold leading-none text-[var(--burgundy)]">open when…</h2><p class="hand mt-2 text-[1.55rem] font-semibold leading-snug text-[#a04a61]">five little letters, for five kinds of days</p><div class="bob mx-auto mt-4 flex justify-center">${huggingBearsSVG()}</div><p class="mt-2 inline-flex items-center gap-1.5 rounded-full bg-[#fde7ec] px-3.5 py-1 text-[13px] font-bold text-[var(--burgundy)]"><svg width="13" height="13" viewBox="0 0 24 24" fill="${openCount?'#d94f70':'none'}" stroke="#d94f70" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg> ${openCount} of ${total} opened</p><div class="mt-5"><button type="button" onclick="goLetterScreen('intro2')" class="btn hand min-h-[44px] rounded-full px-9 py-2.5 text-[1.7rem] font-bold leading-tight bg-[var(--burgundy)] text-[#fff3e4] shadow-[0_10px_20px_rgba(109,18,38,.35)]">open your letters</button></div></div>`;
+  } else if(letterScreen==='intro2'){
+    c.innerHTML=`<div class="gingham relative overflow-x-clip rounded-[28px] px-4 py-12 shadow-[inset_0_0_0_1px_rgba(217,123,151,.35)] sm:px-8"><div class="mx-auto flex w-full max-w-[640px] flex-col items-center"><div class="screen-in torn-shadow relative w-full max-w-[480px]"><div class="torn relative bg-[var(--paper)] px-6 pb-12 pt-14 text-center sm:px-10"><p class="hand text-[1.35rem] font-semibold text-[#c06a84]">for Bhavya 🤍</p><h2 class="hand mt-3 text-[clamp(2.6rem,11vw,3.8rem)] font-bold leading-[1.05] text-[var(--burgundy)]">Will you see it?</h2><div class="bob mx-auto mt-5 flex justify-center">${bearCoupleSVG()}</div><div class="mt-7 flex flex-wrap items-center justify-center gap-4"><button type="button" onclick="goLetterScreen('yay')" class="btn hand min-h-[44px] rounded-full px-9 py-2.5 text-[1.7rem] font-bold leading-tight bg-[var(--burgundy)] text-[#fff3e4] shadow-[0_10px_20px_rgba(109,18,38,.35)]">yes</button><button type="button" onclick="goLetterScreen('pleading')" class="btn hand min-h-[44px] rounded-full px-9 py-2.5 text-[1.7rem] font-bold leading-tight bg-[#fbd3dd] text-[var(--burgundy)] shadow-[0_8px_16px_rgba(217,79,112,.25)]">no</button></div></div></div></div></div>`;
+  } else if(letterScreen==='pleading'){
+    c.innerHTML=`<div class="gingham relative overflow-x-clip rounded-[28px] px-4 py-12 shadow-[inset_0_0_0_1px_rgba(217,123,151,.35)] sm:px-8"><div class="mx-auto flex w-full max-w-[640px] flex-col items-center"><div class="screen-in torn-shadow relative w-full max-w-[480px]"><div class="torn relative bg-[var(--paper)] px-6 pb-12 pt-14 text-center sm:px-10"><p class="hand text-[1.35rem] font-semibold text-[#c06a84]">for Bhavya 🤍</p><h2 class="hand mt-3 text-[clamp(2.6rem,11vw,3.8rem)] font-bold leading-[1.05] text-[var(--burgundy)]">please say yes!</h2><div class="mx-auto mt-4 flex justify-center">${catSVG(true)}</div><p class="hand mx-auto mt-2 max-w-[26ch] text-[1.45rem] font-semibold leading-snug text-[#a04a61]">look at that face. you can't say no to that face.</p><div class="mt-6"><button type="button" onclick="goLetterScreen('yay')" class="btn hand min-h-[44px] rounded-full px-9 py-2.5 text-[1.7rem] font-bold leading-tight bg-[var(--burgundy)] text-[#fff3e4] shadow-[0_10px_20px_rgba(109,18,38,.35)]">fine</button></div></div></div></div></div>`;
+  } else if(letterScreen==='yay'){
+    c.innerHTML=`<div class="gingham relative overflow-x-clip rounded-[28px] px-4 py-12 shadow-[inset_0_0_0_1px_rgba(217,123,151,.35)] sm:px-8"><div class="mx-auto flex w-full max-w-[640px] flex-col items-center"><div class="screen-in torn-shadow relative w-full max-w-[480px]"><div class="torn relative bg-[var(--paper)] px-6 pb-12 pt-14 text-center sm:px-10"><p class="hand text-[1.35rem] font-semibold text-[#c06a84]">for Bhavya 🤍</p><h2 class="hand mx-auto mt-3 max-w-[16ch] text-[clamp(2.4rem,10vw,3.5rem)] font-bold leading-[1.08] text-[var(--burgundy)]">YAY! are you ready for the surprise?</h2><div class="bob mx-auto mt-5 flex justify-center">${huggingBearsSVG()}</div><div class="mt-7"><button type="button" onclick="goLetterScreen('envelopes')" class="btn hand min-h-[44px] rounded-full px-9 py-2.5 text-[1.7rem] font-bold leading-tight bg-[var(--burgundy)] text-[#fff3e4] shadow-[0_10px_20px_rgba(109,18,38,.35)]">yes!!</button></div></div></div></div></div>`;
+  } else if(letterScreen==='envelopes'){
+    let envHtml=LETTERS.map((letter,i)=>{
+      const isOpened=openedLetters.has(letter.id);
+      const lastClass=i===LETTERS.length-1?'min-[480px]:col-span-2 min-[480px]:mx-auto min-[480px]:w-[calc(50%-10px)]':'';
+      return `<div class="${lastClass}"><button type="button" onclick="openLetter('${letter.id}')" class="env-btn group relative block w-full text-left" style="transform:rotate(${tilts[i]})"><span class="relative block overflow-hidden rounded-[10px] shadow-[0_14px_26px_rgba(109,18,38,.35)] ring-1 ring-black/10" style="background:linear-gradient(150deg,#8a1e35 0%,#6d1226 55%,#570d1e 100%);aspect-ratio:1.55"><svg viewBox="0 0 200 129" preserveAspectRatio="none" class="absolute inset-0 h-full w-full"><path d="M0 0 L100 72 L200 0 L200 129 L0 129 Z" fill="rgba(255,255,255,.05)"/><path d="M0 0 L100 72 L200 0" fill="none" stroke="rgba(255,214,224,.45)" stroke-width="2"/><path d="M0 129 L82 62 M200 129 L118 62" stroke="rgba(0,0,0,.22)" stroke-width="2"/></svg><span class="hand absolute left-0 right-0 top-[7%] text-center text-[clamp(1.05rem,4.6vw,1.45rem)] font-semibold leading-none text-[#ffd9e2]">open when</span><span class="hand absolute bottom-[9%] left-0 right-0 px-2 text-center text-[clamp(1.25rem,5.4vw,1.8rem)] font-bold leading-tight text-[#fff3e4]">${esc(letter.label)}</span><span class="seal absolute left-1/2 top-[52%] flex h-9 w-9 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full shadow-md" style="background:radial-gradient(circle at 35% 30%,#e58aa5,#b92c4e 70%)"><svg width="16" height="16" viewBox="0 0 24 24" fill="#fff3e4" stroke="#fff3e4" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></span>${isOpened?'<span class="pop absolute right-2 top-2 flex items-center gap-1 rounded-full bg-[#fff3e4] px-2 py-0.5 text-[11px] font-bold text-[var(--burgundy)] shadow"><svg width="11" height="11" viewBox="0 0 24 24" fill="#d94f70" stroke="#d94f70" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg> opened</span>':''}</span></button></div>`;
+    }).join('');
+    c.innerHTML=`<div class="gingham relative overflow-x-clip rounded-[28px] px-4 py-12 shadow-[inset_0_0_0_1px_rgba(217,123,151,.35)] sm:px-8"><div class="mx-auto flex w-full max-w-[640px] flex-col items-center"><div class="screen-in w-full max-w-[560px]"><div class="torn-shadow relative mx-auto max-w-[480px]"><div class="torn relative bg-[var(--paper)] px-6 pb-7 pt-10 text-center"><h2 class="hand text-[clamp(2.6rem,11vw,3.6rem)] font-bold leading-none text-[var(--burgundy)]">open when…</h2><p class="hand mt-2 text-[1.45rem] font-semibold leading-snug text-[#a04a61]">five little letters, for five kinds of days</p><p class="mt-3 inline-flex items-center gap-1.5 rounded-full bg-[#fde7ec] px-3.5 py-1 text-[13px] font-bold text-[var(--burgundy)]"><svg width="13" height="13" viewBox="0 0 24 24" fill="${openCount?'#d94f70':'none'}" stroke="#d94f70" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg> ${openCount} of ${total} opened</p></div></div><div class="mt-7 grid grid-cols-1 gap-5 min-[480px]:grid-cols-2">${envHtml}</div><div class="mt-9 text-center"><button type="button" onclick="goLetterScreen('finale')" class="btn hand min-h-[44px] rounded-full px-9 py-2.5 text-[1.7rem] font-bold leading-tight bg-[#fbd3dd] text-[var(--burgundy)] shadow-[0_8px_16px_rgba(217,79,112,.25)]"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="inline -mt-0.5"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/></svg> one last thing →</button><p class="hand mt-5 text-[1.3rem] font-semibold text-[#a04a61]">Chinmay &amp; Bhavya · since 2 August 2026</p></div></div></div></div>`;
+  } else if(letterScreen.startsWith('letter-')){
+    const lid=letterScreen.replace('letter-','');
+    const letter=LETTERS.find(l=>l.id===lid);
+    if(!letter)return;
+    const arguedPolaroid=letter.id==='argued'?`<figure class="relative mx-auto my-6 w-[min(72vw,250px)] bg-white p-3 pb-4 shadow-[0_16px_30px_rgba(109,18,38,.28)]" style="transform:rotate(-2.5deg)"><span class="washi" aria-hidden="true"></span><div class="paper-texture relative flex items-center justify-center overflow-hidden" style="aspect-ratio:4/3.4" onclick="handlePhotoSlot('argued')"><span class="pointer-events-none absolute inset-2 z-10 rounded-[4px] border border-dashed border-[var(--gold)]/80" aria-hidden="true"></span>${photoSlots['argued']?`<img src="${esc(photoSlots['argued'].photo_url)}" class="w-full h-full object-cover" alt="Us">`:huggingBearsSVG()}</div><figcaption class="pt-3 text-center"><span class="serif block text-[1.35rem] font-semibold tracking-wide text-[var(--burgundy)]">Chinmay &amp; Bhavya</span><span class="hand block text-[1.5rem] leading-tight text-[#b92c4e]">I love you</span><span class="mt-1.5 block pl-[.28em] text-[10px] font-bold uppercase leading-none tracking-[.28em] text-[#b96a82]/85">argued photo</span></figcaption></figure>`:'';
+    c.innerHTML=`<div class="gingham relative overflow-x-clip rounded-[28px] px-4 py-12 shadow-[inset_0_0_0_1px_rgba(217,123,151,.35)] sm:px-8"><div class="mx-auto flex w-full max-w-[640px] flex-col items-center"><div class="screen-in w-full max-w-[540px]"><button type="button" onclick="goLetterScreen('envelopes')" class="btn mb-4 inline-flex min-h-[44px] items-center gap-2 rounded-full bg-white/80 px-5 py-2 text-sm font-bold text-[var(--burgundy)] shadow-sm backdrop-blur"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg> back to the envelopes</button><article class="paper-texture relative overflow-hidden rounded-[18px] px-6 pb-10 pt-9 shadow-[0_20px_40px_rgba(109,18,38,.28)] ring-1 ring-[#e58aa5]/40 sm:px-9"><svg width="80" height="80" viewBox="0 0 100 100" class="absolute -right-3 -top-3 rotate-12 opacity-90" aria-hidden="true"><ellipse cx="50" cy="26" rx="15" ry="24" fill="#f2a7bb" stroke="#d97b97" stroke-width="1.6"/><ellipse cx="50" cy="26" rx="15" ry="24" fill="#f2a7bb" stroke="#d97b97" stroke-width="1.6" transform="rotate(60 50 50)"/><ellipse cx="50" cy="26" rx="15" ry="24" fill="#f2a7bb" stroke="#d97b97" stroke-width="1.6" transform="rotate(120 50 50)"/><ellipse cx="50" cy="26" rx="15" ry="24" fill="#f2a7bb" stroke="#d97b97" stroke-width="1.6" transform="rotate(180 50 50)"/><ellipse cx="50" cy="26" rx="15" ry="24" fill="#f2a7bb" stroke="#d97b97" stroke-width="1.6" transform="rotate(240 50 50)"/><ellipse cx="50" cy="26" rx="15" ry="24" fill="#f2a7bb" stroke="#d97b97" stroke-width="1.6" transform="rotate(300 50 50)"/><circle cx="50" cy="50" r="12" fill="#f6c453" stroke="#d99a2b" stroke-width="1.6"/></svg><p class="hand text-[1.3rem] font-semibold text-[#b92c4e]">dear Bhavya,</p><h2 class="hand mt-1 max-w-[14ch] text-[clamp(2.3rem,9.5vw,3.3rem)] font-bold leading-[1.05] text-[var(--burgundy)]">${esc(letter.title)}</h2><div class="bob my-4 flex justify-center">${artForLetter(letter.art)}</div>${letter.body.map(p=>`<p class="hand mb-4 text-[clamp(1.45rem,5.6vw,1.7rem)] font-medium leading-[1.35] text-[#6d2438]">${esc(p)}</p>`).join('')}${arguedPolaroid}<p class="hand mt-5 text-right text-[clamp(1.5rem,6vw,1.85rem)] font-bold leading-snug text-[var(--burgundy)]">${esc(letter.signOff)}</p><p class="mt-6 flex items-center justify-center gap-2 text-center text-[12px] font-bold uppercase tracking-[.14em] text-[#b96a82]"><svg width="12" height="12" viewBox="0 0 24 24" fill="#d94f70" stroke="#d94f70" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg> ${openCount} of ${total} opened <svg width="12" height="12" viewBox="0 0 24 24" fill="#d94f70" stroke="#d94f70" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></p></article><div class="mt-6 text-center"><button type="button" onclick="goLetterScreen('envelopes')" class="btn hand min-h-[44px] rounded-full px-9 py-2.5 text-[1.7rem] font-bold leading-tight bg-[#fbd3dd] text-[var(--burgundy)] shadow-[0_8px_16px_rgba(217,79,112,.25)]">back to the envelopes</button></div></div></div></div>`;
+  } else if(letterScreen==='finale'){
+    c.innerHTML=`<div class="gingham relative overflow-x-clip rounded-[28px] px-4 py-12 shadow-[inset_0_0_0_1px_rgba(217,123,151,.35)] sm:px-8"><div class="mx-auto flex w-full max-w-[640px] flex-col items-center"><div class="screen-in w-full max-w-[540px]"><button type="button" onclick="goLetterScreen('envelopes')" class="btn mb-4 inline-flex min-h-[44px] items-center gap-2 rounded-full bg-white/80 px-5 py-2 text-sm font-bold text-[var(--burgundy)] shadow-sm backdrop-blur"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg> back to the envelopes</button><div class="torn-shadow relative"><article class="torn relative bg-[var(--paper)] px-6 pb-11 pt-12 text-center sm:px-10"><h2 class="hand text-[clamp(2.5rem,10.5vw,3.6rem)] font-bold leading-none text-[var(--burgundy)]">one last thing</h2><div class="bob mx-auto mt-4 flex justify-center">${huggingBearsSVG()}</div><div class="mx-auto max-w-[42ch] text-left"><p class="hand mb-4 text-[clamp(1.5rem,6vw,1.8rem)] font-medium leading-[1.35] text-[#6d2438]">I hope at least one of these made you smile. That was the whole plan, really.</p><p class="hand mb-4 text-[clamp(1.5rem,6vw,1.8rem)] font-medium leading-[1.35] text-[#6d2438]">I wrote them for the days I can't be right next to you — so that even then, you'd have a little piece of me to hold on to.</p><p class="hand mb-4 text-[clamp(1.5rem,6vw,1.8rem)] font-medium leading-[1.35] text-[#6d2438]">You are loved, Bhavya. Deeply, constantly, and without question. Always.</p><p class="hand text-right text-[clamp(1.7rem,6.5vw,2.1rem)] font-bold text-[var(--burgundy)]">— Chinmay</p><p class="serif mt-2 text-center text-[1.05rem] font-semibold italic tracking-wide text-[#b96a82]">us, since 2 August 2026</p></div><div class="relative mx-auto mt-8 flex flex-col items-center"><div id="hug-burst-container" class="relative"><button type="button" onclick="doHug()" class="btn flex h-24 w-24 items-center justify-center rounded-full shadow-[0_16px_30px_rgba(185,44,78,.45)]" style="background:radial-gradient(circle at 35% 30%,#e58aa5,#b92c4e 72%)"><svg width="44" height="44" viewBox="0 0 24 24" fill="#fff3e4" stroke="#fff3e4" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button></div><p class="hand mt-3 text-[1.55rem] font-bold leading-tight text-[var(--burgundy)]">tap for a hug</p><p id="hug-message" class="hand min-h-[2rem] text-[1.4rem] font-semibold leading-tight text-[#b92c4e]"></p></div><div class="mt-4"><button type="button" onclick="goLetterScreen('envelopes')" class="btn hand min-h-[44px] rounded-full px-9 py-2.5 text-[1.7rem] font-bold leading-tight bg-transparent text-[var(--burgundy)] ring-2 ring-[var(--burgundy)]/40 hover:bg-white/50">read the letters again</button></div></article></div></div></div></div>`;
+  }
+  c.scrollIntoView({block:'start',behavior:'smooth'});
+}
+
+function goLetterScreen(s){letterScreen=s;renderLetters()}
+function openLetter(id){
+  openedLetters.add(id);
+  letterScreen='letter-'+id;
+  renderLetters();
+  if(!DEMO_MODE&&sb){sb.from('opened_letters').upsert({letter_id:id},{onConflict:'letter_id'}).then(()=>{})}
+}
+function doHug(){
+  hugCount++;
+  const msg=HUG_MESSAGES[Math.min(hugCount-1,HUG_MESSAGES.length-1)];
+  const el=document.getElementById('hug-message');
+  if(el)el.textContent=msg;
+  const bc=document.getElementById('hug-burst-container');
+  if(!bc)return;
+  const colors=['#d94f70','#e58aa5','#b92c4e','#f2a7bb'];
+  for(let i=0;i<14;i++){
+    const a=Math.random()*Math.PI*2,dist=70+Math.random()*110;
+    const dx=Math.cos(a)*dist,dy=Math.sin(a)*dist-50;
+    const rot=Math.random()*70-35,sz=14+Math.random()*18;
+    const col=colors[Math.floor(Math.random()*colors.length)];
+    const h=document.createElement('div');
+    h.className='burst-heart pointer-events-none absolute left-1/2 top-1/2 z-10';
+    h.style.cssText=`--dx:${dx}px;--dy:${dy}px;--rot:${rot}deg;margin-left:${-sz/2}px;margin-top:${-sz/2}px`;
+    h.innerHTML=`<svg width="${sz}" height="${sz}" viewBox="0 0 24 24" fill="${col}" stroke="${col}" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>`;
+    bc.appendChild(h);
+    setTimeout(()=>h.remove(),1300);
+  }
+}
+
+/* ---- emoji pickers ---- */
+function initEmojiPicker(containerId,selected,onSelect){
+  const c=document.getElementById(containerId);
+  c.innerHTML=EMOJI_CHOICES.map(e=>`<button type="button" data-emoji="${e}" class="btn flex h-11 w-11 items-center justify-center rounded-full text-[1.25rem] ${e===selected?'bg-[#fbd3dd] ring-2 ring-[#d94f70]':'bg-[#fdf0f3] hover:bg-[#fde7ec]'}">${e}</button>`).join('');
+  c.onclick=ev=>{const btn=ev.target.closest('[data-emoji]');if(!btn)return;onSelect(btn.dataset.emoji);c.querySelectorAll('button').forEach(b=>{b.className=`btn flex h-11 w-11 items-center justify-center rounded-full text-[1.25rem] ${b.dataset.emoji===btn.dataset.emoji?'bg-[#fbd3dd] ring-2 ring-[#d94f70]':'bg-[#fdf0f3] hover:bg-[#fde7ec]'}`})};
+}
+
+/* ---- add first ---- */
+function openAddFirst(){requireEditLock(()=>{
+  document.getElementById('first-date').value='';
+  document.getElementById('first-title').value='';
+  document.getElementById('first-detail').value='';
+  document.getElementById('first-date-error').classList.add('hidden');
+  document.getElementById('first-title-error').classList.add('hidden');
+  document.getElementById('first-save-error').classList.add('hidden');
+  selectedFirstEmoji='❤️';
+  initEmojiPicker('first-emoji-picker',selectedFirstEmoji,e=>{selectedFirstEmoji=e});
+  showModal('add-first-modal');
+})}
+async function saveFirst(e){
+  e.preventDefault();
+  const dateVal=document.getElementById('first-date').value;
+  const titleVal=document.getElementById('first-title').value.trim();
+  let hasError=false;
+  if(!dateVal){document.getElementById('first-date-error').textContent="Pick the date it happened, love.";document.getElementById('first-date-error').classList.remove('hidden');hasError=true}else{document.getElementById('first-date-error').classList.add('hidden')}
+  if(!titleVal){document.getElementById('first-title-error').textContent="Tell me what it was.";document.getElementById('first-title-error').classList.remove('hidden');hasError=true}else{document.getElementById('first-title-error').classList.add('hidden')}
+  if(hasError)return;
+  const btn=document.getElementById('first-save-btn');
+  btn.disabled=true;btn.textContent='saving…';
+  const id=uid();
+  const row={id,date_iso:dateVal,date_label:prettyDate(dateVal),title:titleVal,note:document.getElementById('first-detail').value.trim(),emoji:selectedFirstEmoji,is_seed:false};
+  if(!DEMO_MODE&&sb){
+    const{error}=await sb.from('firsts').insert(row);
+    if(error){document.getElementById('first-save-error').textContent="Hmm, that didn't save. Try once more?";document.getElementById('first-save-error').classList.remove('hidden');btn.disabled=false;btn.textContent='Add to our story';return}
+  }
+  allFirsts.push(row);renderFirsts();
+  closeModal('add-first-modal');btn.disabled=false;btn.textContent='Add to our story';
+  setTimeout(()=>{const el=document.getElementById('first-'+id);if(el)el.scrollIntoView({block:'center',behavior:'smooth'})},100);
+}
+
+/* ---- add favourite ---- */
+function openAddFav(){requireEditLock(()=>{
+  document.getElementById('fav-category').value='Food';
+  document.getElementById('fav-name').value='';
+  document.getElementById('fav-note').value='';
+  document.getElementById('fav-name-error').classList.add('hidden');
+  document.getElementById('fav-save-error').classList.add('hidden');
+  selectedFavEmoji='✨';
+  initEmojiPicker('fav-emoji-picker',selectedFavEmoji,e=>{selectedFavEmoji=e});
+  showModal('add-fav-modal');
+})}
+async function saveFav(e){
+  e.preventDefault();
+  const favVal=document.getElementById('fav-name').value.trim();
+  if(!favVal){document.getElementById('fav-name-error').textContent="What is it she loves?";document.getElementById('fav-name-error').classList.remove('hidden');return}
+  document.getElementById('fav-name-error').classList.add('hidden');
+  const btn=document.getElementById('fav-save-btn');
+  btn.disabled=true;btn.textContent='saving…';
+  const id=uid();
+  const row={id,category:document.getElementById('fav-category').value,value:favVal,note:document.getElementById('fav-note').value.trim(),emoji:selectedFavEmoji,is_seed:false,sort_order:999,display_data:{}};
+  if(!DEMO_MODE&&sb){
+    const{error}=await sb.from('favourites').insert(row);
+    if(error){document.getElementById('fav-save-error').textContent="Hmm, that didn't save. Try once more?";document.getElementById('fav-save-error').classList.remove('hidden');btn.disabled=false;btn.textContent='Add to her favourites';return}
+  }
+  allFavourites.push(row);renderFavourites();
+  closeModal('add-fav-modal');btn.disabled=false;btn.textContent='Add to her favourites';
+  setTimeout(()=>{const el=document.getElementById('fav-'+id);if(el)el.scrollIntoView({block:'center',behavior:'smooth'})},100);
+}
+
+/* ---- delete ---- */
+function askDeleteFirst(id,label){requireEditLock(()=>{deleteTarget={kind:'first',id,label};document.getElementById('delete-label').textContent=`"${label}" will be taken out of our story. Are you sure?`;document.getElementById('delete-error').classList.add('hidden');showModal('delete-modal')})}
+function askDeleteFav(id,label){requireEditLock(()=>{deleteTarget={kind:'fav',id,label};document.getElementById('delete-label').textContent=`"${label}" will be taken out of our story. Are you sure?`;document.getElementById('delete-error').classList.add('hidden');showModal('delete-modal')})}
+async function confirmDelete(){
+  if(!deleteTarget)return;
+  const btn=document.getElementById('delete-confirm-btn');
+  btn.disabled=true;btn.textContent='removing…';
+  if(!DEMO_MODE&&sb){
+    const table=deleteTarget.kind==='first'?'firsts':'favourites';
+    const{error}=await sb.from(table).delete().eq('id',deleteTarget.id);
+    if(error){document.getElementById('delete-error').textContent="That didn't delete. Try once more?";document.getElementById('delete-error').classList.remove('hidden');btn.disabled=false;btn.textContent='Yes, remove it';return}
+  }
+  if(deleteTarget.kind==='first'){allFirsts=allFirsts.filter(f=>f.id!==deleteTarget.id);renderFirsts()}
+  else{allFavourites=allFavourites.filter(f=>f.id!==deleteTarget.id);renderFavourites()}
+  closeModal('delete-modal');deleteTarget=null;btn.disabled=false;btn.textContent='Yes, remove it';
+}
+
+/* ---- photo slots ---- */
+function handlePhotoSlot(slotId){
+  if(!editUnlocked){
+    // in view mode, clicking does nothing (photos display, no upload controls)
+    return;
+  }
+  currentPhotoSlot=slotId;
+  const hasPhoto=!!photoSlots[slotId];
+  document.getElementById('photo-modal-title').textContent=hasPhoto?'Replace photo':'Add photo';
+  document.getElementById('photo-upload-btn').textContent=hasPhoto?'Replace photo':'Choose photo';
+  document.getElementById('photo-remove-btn').classList.toggle('hidden',!hasPhoto);
+  document.getElementById('photo-modal-status').textContent='choose a photo of us 🤍';
+  document.getElementById('photo-error').classList.add('hidden');
+  document.getElementById('photo-file-input').value='';
+  showModal('photo-modal');
+}
+
+async function handlePhotoFile(e){
+  const file=e.target.files[0];
+  if(!file)return;
+  const status=document.getElementById('photo-modal-status');
+  const errorEl=document.getElementById('photo-error');
+  status.textContent='compressing…';
+  errorEl.classList.add('hidden');
+  try{
+    const compressed=await compressImage(file,1600,0.85);
+    status.textContent='uploading…';
+    if(DEMO_MODE){
+      const url=URL.createObjectURL(compressed);
+      photoSlots[currentPhotoSlot]={photo_url:url,storage_path:''};
+      updatePhotoSlotUI(currentPhotoSlot);
+      closeModal('photo-modal');
+      return;
+    }
+    const oldPath=photoSlots[currentPhotoSlot]?.storage_path;
+    const path=`${currentPhotoSlot}/${Date.now()}.jpg`;
+    const{error:uploadError}=await sb.storage.from('couple-photos').upload(path,compressed,{contentType:'image/jpeg',upsert:false});
+    if(uploadError)throw uploadError;
+    const{data:{publicUrl}}=sb.storage.from('couple-photos').getPublicUrl(path);
+    const row={slot_id:currentPhotoSlot,photo_url:publicUrl,storage_path:path,updated_at:new Date().toISOString()};
+    const{error:dbError}=await sb.from('photo_slots').upsert(row,{onConflict:'slot_id'});
+    if(dbError)throw dbError;
+    if(oldPath){sb.storage.from('couple-photos').remove([oldPath]).catch(()=>{})}
+    photoSlots[currentPhotoSlot]=row;
+    updatePhotoSlotUI(currentPhotoSlot);
+    closeModal('photo-modal');
+  } catch(err){
+    status.textContent='choose a photo of us 🤍';
+    errorEl.textContent='Upload failed. Please try again.';
+    errorEl.classList.remove('hidden');
+  }
+}
+
+async function removePhoto(){
+  if(!currentPhotoSlot||!photoSlots[currentPhotoSlot])return;
+  const status=document.getElementById('photo-modal-status');
+  status.textContent='removing…';
+  try{
+    if(!DEMO_MODE&&sb){
+      const path=photoSlots[currentPhotoSlot].storage_path;
+      await sb.from('photo_slots').delete().eq('slot_id',currentPhotoSlot);
+      if(path)sb.storage.from('couple-photos').remove([path]).catch(()=>{});
+    }
+    delete photoSlots[currentPhotoSlot];
+    updatePhotoSlotUI(currentPhotoSlot);
+    closeModal('photo-modal');
+  } catch(err){
+    status.textContent='choose a photo of us 🤍';
+    document.getElementById('photo-error').textContent='Remove failed. Please try again.';
+    document.getElementById('photo-error').classList.remove('hidden');
+  }
+}
+
+function compressImage(file,maxSize,quality){
+  return new Promise((resolve,reject)=>{
+    const img=new Image();
+    img.onload=()=>{
+      let w=img.width,h=img.height;
+      if(w>maxSize||h>maxSize){
+        if(w>h){h=Math.round(h*maxSize/w);w=maxSize}
+        else{w=Math.round(w*maxSize/h);h=maxSize}
+      }
+      const canvas=document.createElement('canvas');
+      canvas.width=w;canvas.height=h;
+      canvas.getContext('2d').drawImage(img,0,0,w,h);
+      canvas.toBlob(blob=>{if(blob)resolve(blob);else reject(new Error('compress failed'))},'image/jpeg',quality);
+    };
+    img.onerror=reject;
+    img.src=URL.createObjectURL(file);
+  });
+}
+
+function updatePhotoSlotUI(slotId){
+  if(slotId==='hero'){
+    const img=document.getElementById('hero-photo-img');
+    const ph=document.getElementById('hero-photo-placeholder');
+    if(photoSlots.hero){img.src=photoSlots.hero.photo_url;img.classList.remove('hidden');ph.classList.add('hidden')}
+    else{img.classList.add('hidden');ph.classList.remove('hidden')}
+  } else if(slotId==='final'){
+    const img=document.getElementById('final-photo-img');
+    const inner=document.getElementById('final-photo-inner');
+    if(photoSlots.final){
+      img.src=photoSlots.final.photo_url;img.classList.remove('hidden');
+      inner.querySelectorAll(':scope > :not(img)').forEach(el=>el.style.display='none');
+    } else {
+      img.classList.add('hidden');
+      inner.querySelectorAll(':scope > :not(img)').forEach(el=>el.style.display='');
+    }
+  } else {
+    renderMoments();
+    renderLetters();
+  }
+}
+
+/* ---- Supabase data loading ---- */
+async function loadData(){
+  if(DEMO_MODE){
+    document.getElementById('setup-banner').classList.remove('hidden');
+    allFirsts=[...SEED_FIRSTS];
+    allFavourites=SEED_FIRSTS_FAVS_FALLBACK;
+    renderAll();
+    return;
+  }
+  try{
+    const[firstsRes,favsRes,photosRes,openedRes]=await Promise.all([
+      sb.from('firsts').select('*').order('date_iso'),
+      sb.from('favourites').select('*').order('sort_order'),
+      sb.from('photo_slots').select('*'),
+      sb.from('opened_letters').select('*'),
+    ]);
+    if(firstsRes.data)allFirsts=firstsRes.data;
+    if(favsRes.data)allFavourites=favsRes.data;
+    if(photosRes.data)photosRes.data.forEach(p=>{photoSlots[p.slot_id]=p});
+    if(openedRes.data)openedRes.data.forEach(o=>openedLetters.add(o.letter_id));
+  } catch(e){
+    allFirsts=[...SEED_FIRSTS];
+    allFavourites=SEED_FIRSTS_FAVS_FALLBACK;
+  }
+  renderAll();
+  subscribeRealtime();
+}
+
+const SEED_FIRSTS_FAVS_FALLBACK=[
+  {id:'seed-fav-colour',category:'Colour',value:'light pink & light purple',note:'',emoji:'🩷',is_seed:true,sort_order:1,display_data:{swatches:['#f7c8d3','#d9c8f2']}},
+  {id:'seed-fav-flowers',category:'Flowers',value:'white lilies & red roses',note:'',emoji:'🌹',is_seed:true,sort_order:2,display_data:{}},
+  {id:'seed-fav-food',category:'Food',value:'',note:'',emoji:'🍕',is_seed:true,sort_order:3,display_data:{rows:[{item:'crispy buttery benne dosas',query:'benne dosa'},{item:'sourdough pizza (paneer & peri-peri)',query:'sourdough pizza paneer peri peri'},{item:'McAloo Tikki burgers',query:'McAloo Tikki burger McDonalds'}]}},
+  {id:'seed-fav-drinks',category:'Drinks',value:'',note:'',emoji:'🥤',is_seed:true,sort_order:4,display_data:{rows:[{item:'Vietnamese coffee',note:'from Kofio & Livestream',query:'Vietnamese coffee'},{item:'iced coffee & milkshakes',query:'iced coffee milkshake'}]}},
+  {id:'seed-fav-sweets',category:'Sweets',value:'',note:'',emoji:'🍰',is_seed:true,sort_order:5,display_data:{rows:[{item:'jumbo rasgullas',note:'from Desai Gaurishankar',query:'Desai Gaurishankar rasgulla'},{item:'chocolate truffle cake',query:'chocolate truffle cake'},{item:'cakes',note:'from Deliciae by Bunty Mahajan',query:'Deliciae by Bunty Mahajan cake'}]}},
+  {id:'seed-fav-movies',category:'Movies & Shows',value:'',note:'',emoji:'🎬',is_seed:true,sort_order:6,display_data:{chips:['2 States','Kabhi Khushi Kabhie Gham','Heyy Babyy','Yeh Jawaani Hai Deewani','Jab We Met','Kismat Konnection','Friends','The Office'],wide:true}},
+  {id:'seed-fav-song',category:'Song',value:'Is This Love',note:'Mohit Chauhan & Shreya Ghoshal',emoji:'🎶',is_seed:true,sort_order:7,display_data:{link:'https://music.apple.com/in/song/is-this-love/1537027354'}},
+  {id:'seed-fav-jigar',category:'vibed with my babezuu on',value:'Jigar Da Tukda',note:'from Ladies vs Ricky Bahl · Salim Merchant & Shraddha Pandit',emoji:'🎵',is_seed:true,sort_order:8,display_data:{link:'https://music.apple.com/in/song/jigar-da-tukda/935622064',handLabel:true}},
+  {id:'seed-fav-footwear',category:'Footwear',value:'',note:'US 4 · UK 4',emoji:'👟',is_seed:true,sort_order:9,display_data:{lines:['heels & slip-ons','sneakers']}},
+  {id:'seed-fav-style',category:'Style',value:'looks good in everything',note:'',emoji:'💜',is_seed:true,sort_order:10,display_data:{}},
+  {id:'seed-fav-travel',category:'Travel',value:'',note:'',emoji:'🚂',is_seed:true,sort_order:11,display_data:{lines:['beach person','comfortable train journeys together'],wide:true}},
+  {id:'seed-fav-hobbies',category:'Hobbies',value:'very creative, likes to sketch & draw',note:'',emoji:'🎨',is_seed:true,sort_order:12,display_data:{wide:true}},
+];
+
+function renderAll(){
+  renderFirsts();renderFavourites();renderOrders();renderMoments();renderLetters();
+  updatePhotoSlotUI('hero');updatePhotoSlotUI('final');
+}
+
+/* ---- Supabase Realtime ---- */
+function subscribeRealtime(){
+  if(!sb)return;
+  sb.channel('site-changes')
+    .on('postgres_changes',{event:'*',schema:'public',table:'firsts'},payload=>{
+      if(payload.eventType==='INSERT'){
+        if(!allFirsts.find(f=>f.id===payload.new.id)){allFirsts.push(payload.new);renderFirsts()}
+      } else if(payload.eventType==='DELETE'){
+        allFirsts=allFirsts.filter(f=>f.id!==payload.old.id);renderFirsts();
+      } else if(payload.eventType==='UPDATE'){
+        allFirsts=allFirsts.map(f=>f.id===payload.new.id?payload.new:f);renderFirsts();
+      }
+    })
+    .on('postgres_changes',{event:'*',schema:'public',table:'favourites'},payload=>{
+      if(payload.eventType==='INSERT'){
+        if(!allFavourites.find(f=>f.id===payload.new.id)){allFavourites.push(payload.new);renderFavourites()}
+      } else if(payload.eventType==='DELETE'){
+        allFavourites=allFavourites.filter(f=>f.id!==payload.old.id);renderFavourites();
+      } else if(payload.eventType==='UPDATE'){
+        allFavourites=allFavourites.map(f=>f.id===payload.new.id?payload.new:f);renderFavourites();
+      }
+    })
+    .on('postgres_changes',{event:'*',schema:'public',table:'photo_slots'},payload=>{
+      if(payload.eventType==='INSERT'||payload.eventType==='UPDATE'){
+        photoSlots[payload.new.slot_id]=payload.new;updatePhotoSlotUI(payload.new.slot_id);
+      } else if(payload.eventType==='DELETE'){
+        delete photoSlots[payload.old.slot_id];updatePhotoSlotUI(payload.old.slot_id);
+      }
+    })
+    .on('postgres_changes',{event:'INSERT',schema:'public',table:'opened_letters'},payload=>{
+      openedLetters.add(payload.new.letter_id);
+      if(letterScreen==='envelopes'||letterScreen==='entry')renderLetters();
+    })
+    .subscribe();
+}
+
+/* ---- init ---- */
+document.addEventListener('DOMContentLoaded',()=>{
+  initFloaters();
+  updateCounters();
+  initReveal();
+  loadData();
+  // re-observe reveals after dynamic content loads
+  setTimeout(initReveal,500);
+});
+</script>
+</body>
+</html>
